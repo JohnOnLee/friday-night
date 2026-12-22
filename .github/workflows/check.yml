@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: check-${{ github.ref }}
+  group: ${{ github.workflow }}-check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
