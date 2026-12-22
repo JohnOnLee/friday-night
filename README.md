@@ -2,7 +2,7 @@
 
 A single-player battle royale: you and 50 bots on one island, any time you feel like a match. You drop from a plane by day, and the last circle closes at night.
 
-![The town plaza at dusk, with string lights over a crate and a bot](docs/plaza_dusk.jpg)
+![Eighteen seconds of the game: a jump from the plane, a fight in the plaza at dusk, a shot through the scope, a grenade at night](docs/film.webp)
 
 | | | |
 |---|---|---|

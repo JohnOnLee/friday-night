@@ -3,6 +3,7 @@ extends Node3D
 ## play; `town.gd` loads this only when the command line has something after `--`.
 
 const Town := preload("res://src/town.gd")
+const Film := preload("res://src/checks/film.gd")
 const Kit := preload("res://src/world/mesh_kit.gd")
 const BotScript := preload("res://src/people/bot.gd")
 const MenuScript := preload("res://src/ui/menu.gd")
@@ -41,6 +42,13 @@ func run(args: PackedStringArray) -> bool:
 	elif "--menushots" in args:
 		_menu_shots.call_deferred()
 	else:
+		for arg in args:
+			if arg.begins_with("--film="):
+				var film := Film.new()
+				film.town = town
+				add_child(film)
+				film.play.call_deferred(arg.trim_prefix("--film="))
+				return true
 		return false
 	return true
 

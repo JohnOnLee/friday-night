@@ -23,7 +23,7 @@ Almost everything is built in code when the game starts; there is one scene, `ma
 | `src/checks/` | The self-test and every other run started with something after `--` |
 | `src/sfx.gd`, `sounds/` | Playing sounds, and the sounds |
 | `locale/` | What the game says, in every language but English |
-| `tools/` | Making the sounds, checking the game, building it |
+| `tools/` | Making the sounds, checking the game, filming it, building it |
 
 `sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files, then run `godot --headless --path . --import`.
 
@@ -52,7 +52,7 @@ If you changed how shooting, moving or the menus work, also run the self-test. I
 godot --path . -- --selftest
 ```
 
-If you changed how something looks, put a picture in the pull request. `godot --path . -- --shots` saves views of the whole game to `shots/`, and `--only=area_` after it takes only those whose names start that way.
+If you changed how something looks, put a picture in the pull request. `godot --path . -- --shots` saves views of the whole game to `shots/`, and `--only=area_` after it takes only those whose names start that way. `tools/film.sh` records the film on the README again; its scenes are in `src/checks/film.gd`.
 
 ## Making a release
 
