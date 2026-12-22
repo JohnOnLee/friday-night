@@ -341,7 +341,7 @@ func _go_off(g: Dictionary) -> void:
 			if mine:
 				if kind != "plate":
 					gun.stats["damage"] += blow
-				gun.credit(kind, false, at.distance_to(player.global_position), "수류탄", share)
+				gun.credit(kind, false, at.distance_to(player.global_position), tr("Grenade"), share)
 		elif is_instance_valid(by):
 			who.shot_by(by, blow * 0.6)
 	var me: Array[Vector3] = [player.global_position + Vector3(0, 0.25, 0), player.global_position + Vector3(0, player.eye_y * 0.6, 0), player.global_position + Vector3(0, player.eye_y, 0)]

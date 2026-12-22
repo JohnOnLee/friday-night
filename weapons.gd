@@ -1,13 +1,13 @@
 extends RefCounted
 ## Every gun's settings in one place. Recoil is light on purpose and set per gun: the hit is
 ## what should carry the feel. Each gun has a character of its own:
-##   소총      the all-rounder: steady climb, holds its damage at range, slow to reload.
-##   권총      the quick one: out in an instant, reloads in a second, snaps up and settles at once.
-##   기관단총  the close one: fastest fire, tight from the hip, shakes sideways, weak far away.
-##   단검      the silent one: always carried, two hits, bots do not hear it, and you run fastest with it out.
-##   저격총    the heavy one: one big shot, a hard kick, a slow bolt, slow to raise and to reload.
-##   산탄총    the room one: eight pellets a shot, deadly inside ten metres and nearly nothing past twenty.
-##   경기관총  the long one: 75 rounds and rifle damage, but slow to raise, to aim, to walk with and to reload.
+##   Rifle    the all-rounder: steady climb, holds its damage at range, slow to reload.
+##   Pistol   the quick one: out in an instant, reloads in a second, snaps up and settles at once.
+##   SMG      the close one: fastest fire, tight from the hip, shakes sideways, weak far away.
+##   Knife    the silent one: always carried, two hits, bots do not hear it, and you run fastest with it out.
+##   Sniper   the heavy one: one big shot, a hard kick, a slow bolt, slow to raise and to reload.
+##   Shotgun  the room one: eight pellets a shot, deadly inside ten metres and nearly nothing past twenty.
+##   LMG      the long one: 75 rounds and rifle damage, but slow to raise, to aim, to walk with and to reload.
 ##
 ## rpm: rounds per minute. reload / draw: seconds to reload, and to bring the gun up after a switch.
 ## kick / kick_side: degrees the view climbs per shot, and the most it wanders sideways.
@@ -45,7 +45,7 @@ const KNIFE := 4
 
 const LIST := [
 	{
-		"name": "소총", "shape": "rifle", "v": 640.0, "trace": [0.03, 11.0, 0.4, 0.35], "loud": -5.5, "auto": true, "rpm": 600.0, "damage": 27.0, "head": 1.8, "mag": 30, "reload": 2.1, "draw": 0.3,
+		"name": "Rifle", "shape": "rifle", "v": 640.0, "trace": [0.03, 11.0, 0.4, 0.35], "loud": -5.5, "auto": true, "rpm": 600.0, "damage": 27.0, "head": 1.8, "mag": 30, "reload": 2.1, "draw": 0.3,
 		"kick": 0.42, "kick_side": 0.2, "recover": 6.0, "spread": 0.25, "bloom": 0.22, "spread_max": 1.6, "punch": 0.04,
 		"falloff": [45.0, 90.0, 0.75],
 		"zoom": 2.0, "ads_time": 0.24, "aim_spread": 0.15, "move": 0.96, "aim_move": 0.55,
@@ -53,7 +53,7 @@ const LIST := [
 		"sound": {"length": 0.32, "thump": 95.0, "crack": 0.55},
 	},
 	{
-		"name": "권총", "shape": "pistol", "v": 340.0, "trace": [0.024, 6.0, 0.25, 0.22], "loud": -7.5, "auto": false, "rpm": 400.0, "damage": 34.0, "head": 2.0, "mag": 12, "reload": 1.0, "draw": 0.14,
+		"name": "Pistol", "shape": "pistol", "v": 340.0, "trace": [0.024, 6.0, 0.25, 0.22], "loud": -7.5, "auto": false, "rpm": 400.0, "damage": 34.0, "head": 2.0, "mag": 12, "reload": 1.0, "draw": 0.14,
 		"kick": 0.95, "kick_side": 0.15, "recover": 14.0, "spread": 0.3, "bloom": 0.5, "spread_max": 2.4, "punch": 0.06,
 		"falloff": [18.0, 40.0, 0.5],
 		"zoom": 1.3, "ads_time": 0.11, "aim_spread": 0.35, "move": 1.05, "aim_move": 0.92,
@@ -61,7 +61,7 @@ const LIST := [
 		"sound": {"length": 0.24, "thump": 140.0, "crack": 0.75},
 	},
 	{
-		"name": "기관단총", "shape": "smg", "v": 400.0, "trace": [0.022, 6.0, 0.22, 0.22], "loud": -8.0, "auto": true, "rpm": 1000.0, "damage": 16.0, "head": 1.5, "mag": 36, "reload": 1.5, "draw": 0.2,
+		"name": "SMG", "shape": "smg", "v": 400.0, "trace": [0.022, 6.0, 0.22, 0.22], "loud": -8.0, "auto": true, "rpm": 1000.0, "damage": 16.0, "head": 1.5, "mag": 36, "reload": 1.5, "draw": 0.2,
 		"kick": 0.2, "kick_side": 0.34, "recover": 9.0, "spread": 0.35, "bloom": 0.1, "spread_max": 1.6, "punch": 0.024,
 		"falloff": [16.0, 38.0, 0.5],
 		"zoom": 1.3, "ads_time": 0.15, "aim_spread": 0.5, "move": 1.02, "aim_move": 0.86,
@@ -69,21 +69,21 @@ const LIST := [
 		"sound": {"length": 0.20, "thump": 125.0, "crack": 0.68},
 	},
 	{
-		"name": "저격총", "shape": "sniper", "v": 780.0, "trace": [0.045, 24.0, 0.85, 1.5], "loud": -1.0, "auto": false, "rpm": 42.0, "damage": 80.0, "head": 2.5, "mag": 5, "reload": 3.2, "draw": 0.45,
+		"name": "Sniper", "shape": "sniper", "v": 780.0, "trace": [0.045, 24.0, 0.85, 1.5], "loud": -1.0, "auto": false, "rpm": 42.0, "damage": 80.0, "head": 2.5, "mag": 5, "reload": 3.2, "draw": 0.45,
 		"kick": 2.6, "kick_side": 0.4, "recover": 4.0, "spread": 4.0, "bloom": 0.0, "spread_max": 4.0, "punch": 0.1,
 		"zoom": 6.0, "ads_time": 0.46, "aim_spread": 0.0, "scope": true, "move": 0.86, "aim_move": 0.35,
 		"path": [0.6], "path_loop": 0, "first": 1.0, "sprint_fire": 0.32, "sway": 0.42, "tilt": 2.6,
 		"sound": {"length": 0.55, "thump": 70.0, "crack": 0.45},
 	},
 	{
-		"name": "단검", "shape": "knife", "melee": true, "reach": 2.3, "auto": true, "rpm": 130.0, "damage": 55.0, "head": 1.0, "mag": 1, "reload": 0.0, "draw": 0.12,
+		"name": "Knife", "shape": "knife", "melee": true, "reach": 2.3, "auto": true, "rpm": 130.0, "damage": 55.0, "head": 1.0, "mag": 1, "reload": 0.0, "draw": 0.12,
 		"kick": 0.0, "kick_side": 0.0, "recover": 10.0, "spread": 0.0, "bloom": 0.0, "spread_max": 0.0, "punch": 0.0,
 		"zoom": 1.0, "ads_time": 0.1, "aim_spread": 1.0, "move": 1.12, "aim_move": 1.12,
 		"path": [0.0], "path_loop": 0, "first": 1.0, "sprint_fire": 0.05, "sway": 0.0, "tilt": 0.0,
 		"sound": {"length": 0.1, "thump": 100.0, "crack": 0.5},
 	},
 	{
-		"name": "산탄총", "shape": "shotgun", "v": 360.0, "trace": [0.015, 3.5, 0.12, 0.16], "loud": -2.0, "auto": false, "rpm": 72.0, "damage": 13.0, "pellets": 8, "head": 1.25, "mag": 6, "reload": 2.7, "draw": 0.32,
+		"name": "Shotgun", "shape": "shotgun", "v": 360.0, "trace": [0.015, 3.5, 0.12, 0.16], "loud": -2.0, "auto": false, "rpm": 72.0, "damage": 13.0, "pellets": 8, "head": 1.25, "mag": 6, "reload": 2.7, "draw": 0.32,
 		"kick": 2.3, "kick_side": 0.5, "recover": 9.0, "spread": 3.2, "bloom": 0.0, "spread_max": 3.2, "punch": 0.09,
 		"falloff": [8.0, 22.0, 0.25],
 		"zoom": 1.2, "ads_time": 0.2, "aim_spread": 0.75, "move": 0.98, "aim_move": 0.8,
@@ -91,7 +91,7 @@ const LIST := [
 		"sound": {"length": 0.42, "thump": 62.0, "crack": 0.5},
 	},
 	{
-		"name": "경기관총", "shape": "lmg", "v": 680.0, "trace": [0.034, 12.0, 0.42, 0.35], "loud": -4.5, "auto": true, "rpm": 720.0, "damage": 26.0, "head": 1.6, "mag": 75, "reload": 4.6, "draw": 0.5,
+		"name": "LMG", "shape": "lmg", "v": 680.0, "trace": [0.034, 12.0, 0.42, 0.35], "loud": -4.5, "auto": true, "rpm": 720.0, "damage": 26.0, "head": 1.6, "mag": 75, "reload": 4.6, "draw": 0.5,
 		"kick": 0.36, "kick_side": 0.26, "recover": 5.0, "spread": 0.5, "bloom": 0.12, "spread_max": 2.0, "punch": 0.05,
 		"falloff": [50.0, 100.0, 0.8],
 		"zoom": 2.0, "ads_time": 0.38, "aim_spread": 0.2, "move": 0.88, "aim_move": 0.45,
@@ -104,10 +104,10 @@ const LIST := [
 ## never loose and cannot be moved from gun to gun. Each goes in one slot and fits some guns only. What it does is
 ## in `tuned` below; every one of them costs a little of something else.
 const PARTS := [
-	{"slot": "optic", "look": "dot", "name": "도트 조준경", "short": "도트", "fits": ["pistol", "smg", "shotgun"]},
-	{"slot": "optic", "look": "x4", "name": "4배 조준경", "short": "4배", "fits": ["rifle", "smg", "lmg"]},
-	{"slot": "grip", "look": "grip", "name": "수직 손잡이", "short": "손잡이", "fits": ["rifle", "smg", "lmg"]},
-	{"slot": "mag", "look": "mag", "name": "대용량 탄창", "short": "대용량", "fits": ["rifle", "pistol", "smg", "sniper", "shotgun", "lmg"]},
+	{"slot": "optic", "look": "dot", "name": "dot sight", "short": "Dot", "fits": ["pistol", "smg", "shotgun"]},
+	{"slot": "optic", "look": "x4", "name": "4x scope", "short": "4x", "fits": ["rifle", "smg", "lmg"]},
+	{"slot": "grip", "look": "grip", "name": "vertical grip", "short": "Grip", "fits": ["rifle", "smg", "lmg"]},
+	{"slot": "mag", "look": "mag", "name": "big magazine", "short": "Big mag", "fits": ["rifle", "pistol", "smg", "sniper", "shotgun", "lmg"]},
 ]
 const BIG_MAGS := {"rifle": 45, "pistol": 20, "smg": 54, "sniper": 8, "shotgun": 9, "lmg": 110}
 
@@ -153,13 +153,14 @@ static func any_parts(i: int) -> Dictionary:
 	return parts
 
 
-## What to call it, and what is on it: "개조 소총", "4배 · 손잡이".
+## What to call it, and what is on it: "Custom Rifle", "4x · Grip".
 static func title(i: int, parts: Dictionary) -> String:
-	return ("개조 " if not parts.is_empty() else "") + str(LIST[i]["name"])
+	var name := str(TranslationServer.translate(LIST[i]["name"]))
+	return str(TranslationServer.translate("Custom %s")) % name if not parts.is_empty() else name
 
 
 static func listed(parts: Dictionary) -> String:
-	return "  ·  ".join(parts.values().map(func(p: int) -> String: return PARTS[p]["short"]))
+	return "  ·  ".join(parts.values().map(func(p: int) -> String: return str(TranslationServer.translate(PARTS[p]["short"]))))
 
 
 ## What is left of a round's damage after `metres`.

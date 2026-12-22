@@ -3,24 +3,24 @@ extends RefCounted
 ## changes everywhere, the hints on screen included. Keys go by their place on the keyboard, so
 ## typing in Korean or English makes no difference. A mouse button is stored as a negative number.
 
-## Every action that can be changed: [its name in the code, what the menu calls it, its key to begin with].
+## Every action that can be changed: [its name in the code, what the menu calls it (see locale/), its key to begin with].
 const ACTIONS := [
-	["forward", "앞으로", KEY_W], ["back", "뒤로", KEY_S], ["left", "왼쪽", KEY_A], ["right", "오른쪽", KEY_D],
-	["sprint", "달리기 · 숨 참기", KEY_SHIFT], ["jump", "점프 · 넘기 · 낙하산", KEY_SPACE],
-	["crouch", "쭈그리기 · 슬라이딩", KEY_C], ["duck", "누르는 동안 쭈그리기", KEY_CTRL],
-	["use", "상자 열기 · 총 줍기", KEY_F],
-	["fire", "발사", -MOUSE_BUTTON_LEFT], ["aim", "조준", -MOUSE_BUTTON_RIGHT], ["reload", "장전", KEY_R],
-	["gun1", "첫째 총", KEY_1], ["gun2", "둘째 총", KEY_2], ["knife", "단검 들기", KEY_3], ["melee", "근접 공격", KEY_V],
-	["grenade", "수류탄 · 누르고 겨누기", KEY_E],
-	["plate", "방탄판 끼기", KEY_4], ["medkit", "회복 키트", KEY_Q],
-	["map_hold", "누르는 동안 지도", KEY_TAB], ["map", "지도 켜고 끄기", KEY_M],
+	["forward", "Forward", KEY_W], ["back", "Backward", KEY_S], ["left", "Left", KEY_A], ["right", "Right", KEY_D],
+	["sprint", "Sprint · hold breath", KEY_SHIFT], ["jump", "Jump · climb · parachute", KEY_SPACE],
+	["crouch", "Crouch · slide", KEY_C], ["duck", "Crouch while held", KEY_CTRL],
+	["use", "Open crate · take gun", KEY_F],
+	["fire", "Fire", -MOUSE_BUTTON_LEFT], ["aim", "Aim", -MOUSE_BUTTON_RIGHT], ["reload", "Reload", KEY_R],
+	["gun1", "First gun", KEY_1], ["gun2", "Second gun", KEY_2], ["knife", "Take out the knife", KEY_3], ["melee", "Melee attack", KEY_V],
+	["grenade", "Grenade · hold to aim", KEY_E],
+	["plate", "Put on a plate", KEY_4], ["medkit", "Medkit", KEY_Q],
+	["map_hold", "Map while held", KEY_TAB], ["map", "Map on and off", KEY_M],
 ]
 ## Keys that always do the same thing and cannot be given away.
 const FIXED := [KEY_ESCAPE, KEY_F9, KEY_F10, KEY_F11, KEY_QUOTELEFT]
 const NAMES := {
 	KEY_SPACE: "Space", KEY_CTRL: "Ctrl", KEY_META: "Cmd", KEY_ALT: "Option", KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→",
-	-MOUSE_BUTTON_LEFT: "마우스 왼쪽", -MOUSE_BUTTON_RIGHT: "마우스 오른쪽", -MOUSE_BUTTON_MIDDLE: "마우스 가운데",
-	-MOUSE_BUTTON_XBUTTON1: "마우스 옆 1", -MOUSE_BUTTON_XBUTTON2: "마우스 옆 2",
+	-MOUSE_BUTTON_LEFT: "Left mouse", -MOUSE_BUTTON_RIGHT: "Right mouse", -MOUSE_BUTTON_MIDDLE: "Middle mouse",
+	-MOUSE_BUTTON_XBUTTON1: "Side mouse 1", -MOUSE_BUTTON_XBUTTON2: "Side mouse 2",
 }
 
 static var bound := defaults()
@@ -55,7 +55,7 @@ static func code_of(e: InputEvent) -> int:
 
 static func label(action: String) -> String:
 	var code: int = bound[action]
-	return NAMES[code] if NAMES.has(code) else OS.get_keycode_string(code)
+	return str(TranslationServer.translate(NAMES[code])) if NAMES.has(code) else OS.get_keycode_string(code)
 
 
 ## Gives `action` a key. If another action had it, that one takes the old key, so none is left without.

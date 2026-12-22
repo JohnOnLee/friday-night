@@ -23,16 +23,16 @@ const LAYER := 8  # the terrain's collision layer: the player walks on it, bots 
 ## the land around it over `ease` times the radius (1.5 when not said): the quarry needs longer, or its
 ## sides are too steep for a bot to walk.
 const AREAS := [
-	{"name": "마을", "at": Vector2(0.0, -4.0)},
-	{"name": "요새", "at": Vector2(-380.0, -20.0), "rise": 30.0, "reach": 200.0, "flat": 62.0, "level": 31.0},
-	{"name": "항구", "at": Vector2(-300.0, -240.0), "flat": 80.0, "level": 1.6},
-	{"name": "채석장", "at": Vector2(-520.0, -140.0), "rise": 13.0, "reach": 135.0, "flat": 52.0, "level": 3.0, "ease": 2.3},
-	{"name": "언덕 마을", "at": Vector2(-650.0, -160.0), "rise": 18.0, "reach": 150.0, "flat": 58.0, "level": 17.0},
-	{"name": "활주로", "at": Vector2(-690.0, 30.0), "flat": 115.0, "level": 5.0},
-	{"name": "농장", "at": Vector2(-590.0, 165.0), "flat": 100.0, "level": 4.0},
-	{"name": "리조트", "at": Vector2(-330.0, 200.0), "flat": 85.0, "level": 2.6},
-	{"name": "야자 숲", "at": Vector2(-150.0, 150.0)},
-	{"name": "등대", "at": Vector2(215.0, -150.0)},
+	{"name": "Town", "at": Vector2(0.0, -4.0)},
+	{"name": "Fort", "at": Vector2(-380.0, -20.0), "rise": 30.0, "reach": 200.0, "flat": 62.0, "level": 31.0},
+	{"name": "Harbour", "at": Vector2(-300.0, -240.0), "flat": 80.0, "level": 1.6},
+	{"name": "Quarry", "at": Vector2(-520.0, -140.0), "rise": 13.0, "reach": 135.0, "flat": 52.0, "level": 3.0, "ease": 2.3},
+	{"name": "Hill Village", "at": Vector2(-650.0, -160.0), "rise": 18.0, "reach": 150.0, "flat": 58.0, "level": 17.0},
+	{"name": "Airstrip", "at": Vector2(-690.0, 30.0), "flat": 115.0, "level": 5.0},
+	{"name": "Farm", "at": Vector2(-590.0, 165.0), "flat": 100.0, "level": 4.0},
+	{"name": "Resort", "at": Vector2(-330.0, 200.0), "flat": 85.0, "level": 2.6},
+	{"name": "Palm Grove", "at": Vector2(-150.0, 150.0)},
+	{"name": "Lighthouse", "at": Vector2(215.0, -150.0)},
 ]
 
 ## The roads, as points to walk between. The map draws the same lines.
@@ -350,13 +350,13 @@ static func chart(step := 3.4) -> ImageTexture:
 ## [east of the middle, south of it, wide, deep, floors, turn, can it be entered, what it is for].
 ## A "dock", "hangar", "barn" or "church" is one high hall with a great door; the rest are houses.
 const BUILDINGS := {
-	"요새": [[-18, -14, 16, 11, 2, 0.0, true, "barracks"], [24, -18, 12, 10, 1, 0.0, true, "armoury"], [-24, 18, 12, 9, 1, 1.5708, true, "barracks"], [20, 18, 10, 10, 3, -1.5708, false, ""]],
-	"항구": [[-60, 6, 20, 12, 1, 0.0, true, "dock"], [-30, 28, 20, 12, 1, 0.0, true, "store"], [0, 6, 20, 12, 1, 0.0, true, "dock"], [30, 28, 18, 12, 2, 0.0, true, "store"], [58, 6, 12, 10, 2, 0.0, false, ""]],
-	"채석장": [[8, -4, 10, 8, 1, 0.5, true, "workshop"], [-14, 14, 8, 7, 1, -0.4, true, "office"]],
-	"언덕 마을": [[24, 0, 10, 9, 2, -1.5708, true, "home"], [17, 20, 9, 8, 1, -2.3, false, ""], [-2, 30, 10, 9, 2, 3.1416, true, "home"], [-22, 22, 9, 8, 1, 2.3, true, "shop"], [-30, 0, 10, 9, 2, 1.5708, true, "home"], [-20, -22, 9, 8, 2, 0.8, false, ""], [2, -30, 10, 9, 1, 0.0, true, "home"], [22, -22, 9, 8, 2, -0.8, true, "home"], [44, 14, 9, 8, 1, -1.5708, true, "home"], [-44, -12, 9, 8, 1, 1.5708, false, ""], [0, -3, 8, 13, 1, 0.0, true, "church"]],
-	"활주로": [[40, -40, 22, 16, 1, -1.5708, true, "hangar"], [40, 6, 22, 16, 1, -1.5708, true, "hangar"], [32, 62, 8, 8, 3, 0.0, true, "tower"], [66, 30, 10, 8, 1, 0.0, false, ""]],
-	"농장": [[6, -4, 16, 11, 1, 0.34, true, "barn"], [-18, 14, 10, 9, 2, 0.34, true, "home"], [30, 18, 9, 7, 1, 0.34, false, ""]],
-	"리조트": [[-22, -34, 20, 14, 3, 0.0, true, "hotel"], [0, -34, 20, 14, 3, 0.0, true, "hotel"], [22, -34, 20, 14, 2, 0.0, true, "hotel"], [-66, 34, 8, 7, 1, 3.1416, true, "hut"], [-54, 34, 8, 7, 1, 3.1416, true, "hut"], [-42, 34, 8, 7, 1, 3.1416, true, "hut"]],
-	"야자 숲": [[-10, 0, 9, 8, 1, 0.8, true, "home"], [34, -30, 8, 7, 1, 2.0, true, "home"]],
+	"Fort": [[-18, -14, 16, 11, 2, 0.0, true, "barracks"], [24, -18, 12, 10, 1, 0.0, true, "armoury"], [-24, 18, 12, 9, 1, 1.5708, true, "barracks"], [20, 18, 10, 10, 3, -1.5708, false, ""]],
+	"Harbour": [[-60, 6, 20, 12, 1, 0.0, true, "dock"], [-30, 28, 20, 12, 1, 0.0, true, "store"], [0, 6, 20, 12, 1, 0.0, true, "dock"], [30, 28, 18, 12, 2, 0.0, true, "store"], [58, 6, 12, 10, 2, 0.0, false, ""]],
+	"Quarry": [[8, -4, 10, 8, 1, 0.5, true, "workshop"], [-14, 14, 8, 7, 1, -0.4, true, "office"]],
+	"Hill Village": [[24, 0, 10, 9, 2, -1.5708, true, "home"], [17, 20, 9, 8, 1, -2.3, false, ""], [-2, 30, 10, 9, 2, 3.1416, true, "home"], [-22, 22, 9, 8, 1, 2.3, true, "shop"], [-30, 0, 10, 9, 2, 1.5708, true, "home"], [-20, -22, 9, 8, 2, 0.8, false, ""], [2, -30, 10, 9, 1, 0.0, true, "home"], [22, -22, 9, 8, 2, -0.8, true, "home"], [44, 14, 9, 8, 1, -1.5708, true, "home"], [-44, -12, 9, 8, 1, 1.5708, false, ""], [0, -3, 8, 13, 1, 0.0, true, "church"]],
+	"Airstrip": [[40, -40, 22, 16, 1, -1.5708, true, "hangar"], [40, 6, 22, 16, 1, -1.5708, true, "hangar"], [32, 62, 8, 8, 3, 0.0, true, "tower"], [66, 30, 10, 8, 1, 0.0, false, ""]],
+	"Farm": [[6, -4, 16, 11, 1, 0.34, true, "barn"], [-18, 14, 10, 9, 2, 0.34, true, "home"], [30, 18, 9, 7, 1, 0.34, false, ""]],
+	"Resort": [[-22, -34, 20, 14, 3, 0.0, true, "hotel"], [0, -34, 20, 14, 3, 0.0, true, "hotel"], [22, -34, 20, 14, 2, 0.0, true, "hotel"], [-66, 34, 8, 7, 1, 3.1416, true, "hut"], [-54, 34, 8, 7, 1, 3.1416, true, "hut"], [-42, 34, 8, 7, 1, 3.1416, true, "hut"]],
+	"Palm Grove": [[-10, 0, 9, 8, 1, 0.8, true, "home"], [34, -30, 8, 7, 1, 2.0, true, "home"]],
 }
 const HALLS := ["dock", "hangar", "barn", "church"]

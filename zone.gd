@@ -133,7 +133,7 @@ func harm() -> float:
 func label() -> String:
 	if not running:
 		return ""
-	return "%d단계  가스 접근 중  %d:%02d" % [stage + 1, ceili(timer) / 60, ceili(timer) % 60] if closing else "%d단계  가스까지  %d:%02d" % [stage + 1, ceili(timer) / 60, ceili(timer) % 60]
+	return tr("Stage %d  ·  Closing  %d:%02d") % [stage + 1, ceili(timer) / 60, ceili(timer) % 60] if closing else tr("Stage %d  ·  Gas in  %d:%02d") % [stage + 1, ceili(timer) / 60, ceili(timer) % 60]
 
 
 func _process(dt: float) -> void:
@@ -175,7 +175,7 @@ func _pick_next() -> void:
 
 ## A point on dry land in one of the areas, picked afresh for every match.
 func _pick_end() -> Vector2:
-	var areas: Array = Island.AREAS.filter(func(a: Dictionary) -> bool: return a["name"] != "등대")
+	var areas: Array = Island.AREAS.filter(func(a: Dictionary) -> bool: return a["name"] != "Lighthouse")
 	var a: Dictionary = areas[randi() % areas.size()]
 	for attempt in 30:
 		var turn := randf() * TAU

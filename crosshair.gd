@@ -171,7 +171,7 @@ func _draw() -> void:
 		_text(font, Vector2(0, c.y + 150.0 * u), hint, HORIZONTAL_ALIGNMENT_CENTER, area.x, 26.0 * u, GOLD)
 	if altitude >= 0.0 and status == "":
 		_text(font, Vector2(c.x + 120.0 * u, c.y + 8.0 * u), "%d m" % int(altitude), HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 24.0 * u)
-		_text(font, Vector2(c.x + 120.0 * u, c.y + 30.0 * u), "고도", HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 15.0 * u, Color(1, 1, 1, 0.7))
+		_text(font, Vector2(c.x + 120.0 * u, c.y + 30.0 * u), tr("Height"), HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 15.0 * u, Color(1, 1, 1, 0.7))
 	if loot.prompt != "" and status == "":  # a tile under the crosshair: the key in a gold cap, then what it does
 		var words: String = loot.prompt
 		var key := Keys.label("use")
@@ -188,7 +188,7 @@ func _draw() -> void:
 			_text(font, more.position + Vector2(0, 19.0 * u), loot.detail, HORIZONTAL_ALIGNMENT_CENTER, more.size.x, 16.0 * u, Color(0.95, 0.85, 1.0))
 	# The gun is dry: say what to do about it.
 	if status == "" and not gun.spec.has("melee") and gun.ammo[gun.index] == 0 and gun.reloading <= 0.0:
-		var dry: String = "%s  장전" % Keys.label("reload") if gun.reserve[gun.index] > 0 or gun.infinite else "탄약이 없어요"
+		var dry: String = tr("%s  Reload") % Keys.label("reload") if gun.reserve[gun.index] > 0 or gun.infinite else tr("Out of ammo")
 		_text(font, Vector2(0, c.y + 60.0 * u), dry, HORIZONTAL_ALIGNMENT_CENTER, area.x, 20.0 * u, Color(1.0, 0.45, 0.35))
 	# Breath on a scope: a short bar under the centre that empties while Shift is held.
 	if scoped and gun.breath < 3.99:
@@ -256,14 +256,15 @@ func _draw_vitals(font: Font, area: Vector2, u: float) -> void:
 	var bar := Rect2(x, panel.position.y + 30.0 * u, 206.0 * u, 14.0 * u)
 	draw_rect(bar, Color(1, 1, 1, 0.14))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * health / 100.0, bar.size.y)), Color(0.95, 0.3, 0.25) if low else Color(0.96, 0.96, 0.96))
-	var doing := "회복 중…" if player.healing > 0.0 else "방탄판 끼는 중…" if player.plating > 0.0 else ""
+	var doing := tr("Healing…") if player.healing > 0.0 else tr("Putting on a plate…") if player.plating > 0.0 else ""
 	if doing != "":
 		_text(font, Vector2(x, panel.position.y + 70.0 * u), doing, HORIZONTAL_ALIGNMENT_LEFT, 220.0 * u, 18.0 * u, GOLD)
 	else:
-		_text(font, Vector2(x, panel.position.y + 70.0 * u), "방탄판 %d" % player.plates, HORIZONTAL_ALIGNMENT_LEFT, 110.0 * u, 18.0 * u)
-		_text(font, Vector2(x + 76.0 * u, panel.position.y + 70.0 * u), "[4]", HORIZONTAL_ALIGNMENT_LEFT, 40.0 * u, 15.0 * u, Color(1, 1, 1, 0.55))
-		_text(font, Vector2(x + 116.0 * u, panel.position.y + 70.0 * u), "회복 %d" % player.medkits, HORIZONTAL_ALIGNMENT_LEFT, 90.0 * u, 18.0 * u)
-		_text(font, Vector2(x + 176.0 * u, panel.position.y + 70.0 * u), "[%s]" % Keys.label("medkit"), HORIZONTAL_ALIGNMENT_LEFT, 90.0 * u, 15.0 * u, Color(1, 1, 1, 0.55))
+		var at := Vector2(x, panel.position.y + 70.0 * u)
+		for kit: Array in [[tr("Plates %d") % player.plates, "plate"], [tr("Medkits %d") % player.medkits, "medkit"]]:  # how many, and the key
+			_text(font, at, kit[0], HORIZONTAL_ALIGNMENT_LEFT, 130.0 * u, 16.0 * u)
+			_text(font, at + Vector2(font.get_string_size(kit[0], HORIZONTAL_ALIGNMENT_LEFT, -1, int(16.0 * u)).x + 6.0 * u, 0), "[%s]" % Keys.label(kit[1]), HORIZONTAL_ALIGNMENT_LEFT, 90.0 * u, 14.0 * u, Color(1, 1, 1, 0.55))
+			at.x += 106.0 * u
 
 
 ## The gun in hand and what else is carried, bottom right.
@@ -275,9 +276,9 @@ func _draw_weapon(font: Font, area: Vector2, u: float) -> void:
 	if not gun.fitted[gun.index].is_empty():
 		_text(font, panel.position + Vector2(118.0 * u, 29.0 * u), gun.Weapons.listed(gun.fitted[gun.index]), HORIZONTAL_ALIGNMENT_RIGHT, 170.0 * u, 14.0 * u, Color(0.93, 0.8, 1.0))
 	if gun.spec.has("melee"):
-		_text(font, panel.position + Vector2(16.0 * u, 66.0 * u), "근접", HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 30.0 * u)
+		_text(font, panel.position + Vector2(16.0 * u, 66.0 * u), tr("Melee"), HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 30.0 * u)
 	elif gun.reloading > 0.0:
-		_text(font, panel.position + Vector2(16.0 * u, 66.0 * u), "장전 중…", HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 30.0 * u, GOLD)
+		_text(font, panel.position + Vector2(16.0 * u, 66.0 * u), tr("Reloading…"), HORIZONTAL_ALIGNMENT_LEFT, 200.0 * u, 30.0 * u, GOLD)
 	else:
 		var rounds: int = gun.ammo[gun.index]
 		var empty: bool = rounds <= int(gun.spec["mag"]) / 5
@@ -307,8 +308,8 @@ func _draw_match(font: Font, area: Vector2, u: float) -> void:
 	var w := 230.0 * u
 	var pill := Rect2(area.x - w - 24.0 * u, 22.0 * u, w, 36.0 * u)
 	draw_rect(pill, PANEL)
-	_text(font, pill.position + Vector2(0, 26.0 * u), "생존 %d" % (left + 1), HORIZONTAL_ALIGNMENT_CENTER, w * 0.5, 20.0 * u)
-	_text(font, pill.position + Vector2(w * 0.5, 26.0 * u), "처치 %d" % kills, HORIZONTAL_ALIGNMENT_CENTER, w * 0.5, 20.0 * u, GOLD)
+	_text(font, pill.position + Vector2(0, 26.0 * u), tr("Alive %d") % (left + 1), HORIZONTAL_ALIGNMENT_CENTER, w * 0.5, 20.0 * u)
+	_text(font, pill.position + Vector2(w * 0.5, 26.0 * u), tr("Kills %d") % kills, HORIZONTAL_ALIGNMENT_CENTER, w * 0.5, 20.0 * u, GOLD)
 	draw_rect(Rect2(pill.position.x + w * 0.5 - u, pill.position.y + 8.0 * u, 2.0 * u, 20.0 * u), Color(1, 1, 1, 0.3))
 	if zone_text != "":  # under the minimap
 		var tag := Rect2(24.0 * u, 232.0 * u, 200.0 * u, 30.0 * u)
@@ -317,7 +318,7 @@ func _draw_match(font: Font, area: Vector2, u: float) -> void:
 		_text(font, tag.position + Vector2(14.0 * u, 21.0 * u), zone_text, HORIZONTAL_ALIGNMENT_LEFT, 190.0 * u, 16.0 * u)
 	if outside:
 		draw_rect(Rect2(Vector2.ZERO, area), Color(0.4, 0.42, 0.1, 0.1))
-		_text(font, Vector2(0, 150.0 * u), "가스 안이에요  ·  원 안으로 들어가요", HORIZONTAL_ALIGNMENT_CENTER, area.x, 26.0 * u, Color(1.0, 0.5, 0.4))
+		_text(font, Vector2(0, 150.0 * u), tr("You are in the gas  ·  Get inside the circle"), HORIZONTAL_ALIGNMENT_CENTER, area.x, 26.0 * u, Color(1.0, 0.5, 0.4))
 
 
 ## A strip of bearings along the top: where the view points, with north, east, south and west named.

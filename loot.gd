@@ -374,7 +374,7 @@ func _process(dt: float) -> void:
 			if gap < best and ahead.dot((node.position + Vector3(0, 0.45, 0) - cam.global_position).normalized()) > 0.5:
 				best = gap
 				_focus = d
-				prompt = "%s 줍기" % Weapons.title(d["gun"], d["parts"])
+				prompt = tr("Pick up %s") % Weapons.title(d["gun"], d["parts"])
 				detail = Weapons.listed(d["parts"])
 		elif gap < GRAB and player.health > 0.0:
 			_grab(d)
@@ -384,7 +384,7 @@ func _process(dt: float) -> void:
 		if not c["open"] and gap < best and ahead.dot((node.position + Vector3(0, 0.4, 0) - cam.global_position).normalized()) > 0.5:
 			best = gap
 			_focus = c
-			prompt = "상자 열기"
+			prompt = tr("Open crate")
 			detail = ""
 
 
@@ -393,22 +393,22 @@ func _grab(d: Dictionary) -> void:
 	match d["kind"]:
 		"ammo":
 			gun.add_ammo(d["gun"], d["amount"])
-			took.emit("%s 탄약 +%d" % [Weapons.LIST[d["gun"]]["name"], d["amount"]])
+			took.emit(tr("%s ammo +%d") % [tr(Weapons.LIST[d["gun"]]["name"]), d["amount"]])
 		"plate":
 			if player.plates >= player.PLATES_MAX:
 				return
 			player.plates += 1
-			took.emit("방탄판 +1")
+			took.emit(tr("Plate +1"))
 		"medkit":
 			if player.medkits >= player.MEDKITS_MAX:
 				return
 			player.medkits += 1
-			took.emit("회복 키트 +1")
+			took.emit(tr("Medkit +1"))
 		"grenade":
 			if player.grenades >= player.GRENADES_MAX:
 				return
 			player.grenades += 1
-			took.emit("수류탄 +1")
+			took.emit(tr("Grenade +1"))
 	(_sounds["take"] as AudioStreamPlayer).play()
 	_remove(d)
 

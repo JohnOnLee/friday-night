@@ -50,9 +50,9 @@ const SHUTTERS := [Color("2f7f86"), Color("a3543f"), Color("3f6fa8"), Color("5d8
 
 var quality := 1  # the preset that held 100 fps on a 6K monitor and a MacBook panel
 var presets := [
-	{"name": "높음", "msaa": Viewport.MSAA_4X, "ssao": true, "scale": 1.0, "splits": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS},
-	{"name": "중간", "msaa": Viewport.MSAA_2X, "ssao": false, "scale": 0.93, "splits": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS},
-	{"name": "낮음", "msaa": Viewport.MSAA_DISABLED, "ssao": false, "scale": 0.75, "splits": DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS},
+	{"name": "High", "msaa": Viewport.MSAA_4X, "ssao": true, "scale": 1.0, "splits": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS},
+	{"name": "Medium", "msaa": Viewport.MSAA_2X, "ssao": false, "scale": 0.93, "splits": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS},
+	{"name": "Low", "msaa": Viewport.MSAA_DISABLED, "ssao": false, "scale": 0.75, "splits": DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS},
 ]
 
 # The day, as keys along tod 0..1: sun elevation and azimuth in degrees, light colours,
@@ -188,7 +188,7 @@ func _ready() -> void:
 	add_child(chime)
 	crosshair.announced.connect(chime.play)
 	gun.kill_made.connect(func(head: bool, metres: float, by: String) -> void:
-		crosshair.on_kill("%s  ·  %s%d m" % [by, "헤드샷  ·  " if head else "", int(metres)], head))
+		crosshair.on_kill("%s  ·  %s%d m" % [tr(by), tr("Headshot  ·  ") if head else "", int(metres)], head))
 	player.hurt_from.connect(crosshair.on_hurt)
 	player.died.connect(_on_player_died)
 	player.collision_mask = 1 | 2 | Island.LAYER | 16 | 32  # scenery, bots, the open land and crates
@@ -247,6 +247,9 @@ func _ready() -> void:
 	gun.infinite = _scripted
 	if _scripted:
 		menu.path = "user://settings_check.cfg"  # the checks never touch the real settings
+		for arg: String in args:
+			if arg.begins_with("--lang="):
+				TranslationServer.set_locale(arg.trim_prefix("--lang="))
 		hud.visible = true
 	else:
 		mode = "title"
@@ -406,13 +409,13 @@ func _physics_process(dt: float) -> void:
 	if player.drop == "plane":
 		player.global_position = _plane.global_position + Vector3(0, -5.0, 0)
 		var ready := _drop_t > 1.5
-		crosshair.hint = "%s   뛰어내리기" % Keys.label("jump") if ready else ""
+		crosshair.hint = tr("%s   Jump out") % Keys.label("jump") if ready else ""
 		crosshair.altitude = player.global_position.y
 		if (ready and Keys.down("jump")) or along >= DROP_FROM.distance_to(DROP_TO):
 			player.jump_out(dir * DROP_SPEED)
 	elif player.drop != "":
-		var steer := "%s %s %s %s   방향" % [Keys.label("forward"), Keys.label("left"), Keys.label("back"), Keys.label("right")]
-		crosshair.hint = "%s   낙하산 펴기      %s" % [Keys.label("jump"), steer] if player.drop == "fall" else steer
+		var steer := tr("%s %s %s %s   Steer") % [Keys.label("forward"), Keys.label("left"), Keys.label("back"), Keys.label("right")]
+		crosshair.hint = tr("%s   Open parachute      %s") % [Keys.label("jump"), steer] if player.drop == "fall" else steer
 		crosshair.altitude = player.above
 	else:  # down
 		_end_drop()
@@ -466,6 +469,8 @@ func _finish(won: bool) -> void:
 func _apply_setting(key: String) -> void:
 	var v: Variant = menu.values[key]
 	match key:
+		"language":
+			menu.speak()
 		"sens":
 			player.sens = player.BASE_SENS * float(v)
 		"ads_sens":
@@ -649,10 +654,10 @@ func _process(dt: float) -> void:
 		_low_fps = 1000.0 / _frame_ms[int(_frame_ms.size() * 0.99)]
 		_frame_ms.clear()
 		var size: Vector2 = Vector2(get_window().size) * _render_scale()
-		var phase := "낮" if tod < 0.6 else "해 질 녘" if tod < 0.85 else "밤"
+		var phase := tr("Day") if tod < 0.6 else tr("Dusk") if tod < 0.85 else tr("Night")
 		var across := rad_to_deg(2.0 * atan(tan(deg_to_rad(player.cam.fov) * 0.5) * size.x / size.y))
-		hud.text = "%d fps · 하위 1%%: %d fps · %d×%d · 화질 %s · 수직동기 %s\n조작 키는 Esc 메뉴의 조작법에 있어요  ` 이 정보 숨기기\n%s (%d%%)   F5 낮  F6 해 질 녘  F7 밤  T 하루 흐르기  [ ] 시간 조절\nF1 시야각 세로 %d° 가로 %d°  F2 마우스 감도  F3 화질  F4 수직동기  F8 걸음 화면 움직임" % [
-			Engine.get_frames_per_second(), _low_fps, size.x, size.y, presets[quality]["name"], "켬" if vsync else "끔",
+		hud.text = tr("%d fps · lowest 1%%: %d fps · %d×%d · quality %s · vertical sync %s\nThe keys are under Controls in the Esc menu  ` hides this\n%s (%d%%)   F5 day  F6 dusk  F7 night  T let the day run  [ ] change the hour\nF1 view angle %d° high, %d° wide  F2 mouse speed  F3 quality  F4 vertical sync  F8 view sway") % [
+			Engine.get_frames_per_second(), _low_fps, size.x, size.y, tr(presets[quality]["name"]), tr("On") if vsync else tr("Off"),
 			phase, tod * 100.0, player.cam.fov, across]
 
 
@@ -1573,7 +1578,7 @@ func _build_areas() -> void:
 			continue
 		var k := Kit.new()
 		var near := Kit.new()  # the small things around the houses, left out of the picture from far off
-		var paving: Color = {"요새": Color("c9b993"), "항구": Color("b9b3a4"), "채석장": Color("d8d2c0"), "언덕 마을": STONE, "활주로": Color("8a8d90"), "농장": Color("b79a6c"), "리조트": Color("f1ecdf"), "야자 숲": Color("c9b78a")}[a["name"]]
+		var paving: Color = {"Fort": Color("c9b993"), "Harbour": Color("b9b3a4"), "Quarry": Color("d8d2c0"), "Hill Village": STONE, "Airstrip": Color("8a8d90"), "Farm": Color("b79a6c"), "Resort": Color("f1ecdf"), "Palm Grove": Color("c9b78a")}[a["name"]]
 		var barrels := [Color("3f8fb0"), Color("c8553d"), Color("5fa36a"), Color("d9a441")]
 		for b: Array in Island.BUILDINGS[a["name"]]:
 			var x: float = a["at"].x + float(b[0])
@@ -1583,7 +1588,7 @@ func _build_areas() -> void:
 			k.box(Vector3(0, -1.2, 0), Vector3(float(b[2]) + 0.5, 2.4, float(b[3]) + 0.5), Color("b9b3a4"))  # a footing, for ground that is not level
 			k.xf = Transform3D.IDENTITY
 			var wall: Color = WALLS[rng.randi() % WALLS.size()]
-			var own: Array = {"요새": [Color("d6c49b"), Color("cbb88d")], "항구": [Color("efe4cb"), Color("e6d6b4")], "채석장": [Color("ddd8ca"), Color("a9cbe6")], "활주로": [Color("e9e4d6"), Color("d5dcd9")], "리조트": [Color("f2b59a"), Color("f6d3b0"), Color("f2b59a")]}.get(a["name"], [])
+			var own: Array = {"Fort": [Color("d6c49b"), Color("cbb88d")], "Harbour": [Color("efe4cb"), Color("e6d6b4")], "Quarry": [Color("ddd8ca"), Color("a9cbe6")], "Airstrip": [Color("e9e4d6"), Color("d5dcd9")], "Resort": [Color("f2b59a"), Color("f6d3b0"), Color("f2b59a")]}.get(a["name"], [])
 			if not own.is_empty():  # some places are built of one thing
 				wall = own[rng.randi() % own.size()]
 			if b[7] in Island.HALLS:
@@ -1613,7 +1618,7 @@ func _build_areas() -> void:
 			_barrel(k, base * Vector3(hw - 0.9, 0, hd + 1.6), barrels[rng.randi() % barrels.size()])
 			_barrel(k, base * Vector3(hw - 2.1, 0, hd + 2.0), barrels[rng.randi() % barrels.size()])
 			_planter(k, base * Vector3(0.5 * hw, 0, hd + 0.9), rng)
-			if a["name"] == "리조트" or (a["name"] in ["언덕 마을", "농장", "야자 숲"] and rng.randf() < 0.4):
+			if a["name"] == "Resort" or (a["name"] in ["Hill Village", "Farm", "Palm Grove"] and rng.randf() < 0.4):
 				_palm(k, base * Vector3(hw + 3.0, 0, hd + 2.5), rng.randf_range(6.0, 9.0), rng.randf() * TAU, rng.randf_range(0.4, 1.4), rng)
 			if rng.randf() < 0.5:
 				_seat(k, base * Vector3(-0.4 * hw, 0, hd + 3.4), b[5] + PI)
@@ -1667,7 +1672,7 @@ func _room(p: Vector2) -> int:
 			return 0
 	for a: Dictionary in Island.AREAS:
 		if a.has("flat") and p.distance_to(a["at"]) < float(a["flat"]) * 1.05:
-			return 0 if a["name"] in ["요새", "항구", "채석장", "활주로"] else 1
+			return 0 if a["name"] in ["Fort", "Harbour", "Quarry", "Airstrip"] else 1
 	return 2
 
 
@@ -2016,7 +2021,7 @@ func _audit() -> void:
 	var note := func(what: String, b: AABB, kind: int, amount: float) -> void:
 		var mid := b.get_center()
 		var area := Island.area_at(mid.x, mid.z, 130.0)
-		var key := "%s | %s %.1fx%.1fx%.1f | %s" % [what, ["box", "tube", "road"][kind], snappedf(maxf(b.size.x, b.size.z), 0.5), snappedf(minf(b.size.x, b.size.z), 0.5), snappedf(b.size.y, 0.5), area if area != "" else "들판"]
+		var key := "%s | %s %.1fx%.1fx%.1f | %s" % [what, ["box", "tube", "road"][kind], snappedf(maxf(b.size.x, b.size.z), 0.5), snappedf(minf(b.size.x, b.size.z), 0.5), snappedf(b.size.y, 0.5), area if area != "" else "open country"]
 		if not found.has(key):
 			found[key] = [0, 0.0, mid]
 		found[key][0] += 1
@@ -2024,7 +2029,7 @@ func _audit() -> void:
 			found[key][1] = amount
 			found[key][2] = mid
 	var looked := 0
-	var totals := {"뜸": 0, "묻힘": 0, "반쯤 묻힘": 0, "길을 뚫은 땅": 0, "뜬 길": 0}
+	var totals := {"floating": 0, "buried": 0, "half buried": 0, "ground through a road": 0, "road off the ground": 0}
 	for i in all.size():
 		var kind: int = all[i][0]
 		var lo: PackedVector3Array = all[i][1]
@@ -2043,11 +2048,11 @@ func _audit() -> void:
 				low = minf(low, over)
 				high = maxf(high, over)
 			if low < 0.02:
-				totals["길을 뚫은 땅"] += 1
-				note.call("길을 뚫은 땅", b, kind, 0.02 - low)
+				totals["ground through a road"] += 1
+				note.call("ground through a road", b, kind, 0.02 - low)
 			if high > 0.5:
-				totals["뜬 길"] += 1
-				note.call("뜬 길", b, kind, high)
+				totals["road off the ground"] += 1
+				note.call("road off the ground", b, kind, high)
 			continue
 		var gaps: Array[float] = []
 		for c in lo:
@@ -2065,14 +2070,14 @@ func _audit() -> void:
 			if worst > 0.0 and held.call(i):
 				worst = 0.0
 		if worst > 0.0:
-			totals["뜸"] += 1
-			note.call("뜸", b, kind, worst)
+			totals["floating"] += 1
+			note.call("floating", b, kind, worst)
 		elif tops.max() < 0.02 and tops.max() > -2.0 and gaps.max() > -3.0:
-			totals["묻힘"] += 1
-			note.call("묻힘", b, kind, -tops.max())
+			totals["buried"] += 1
+			note.call("buried", b, kind, -tops.max())
 		elif b.size.y < 1.2 and tops.max() > 0.05 and tops.min() < -0.05 and kind == 0:
-			totals["반쯤 묻힘"] += 1
-			note.call("반쯤 묻힘", b, kind, -tops.min())
+			totals["half buried"] += 1
+			note.call("half buried", b, kind, -tops.min())
 	# Crates on the land: is the ground level under each?
 	var tipped := 0
 	for c: Dictionary in loot.crates:
@@ -2385,7 +2390,7 @@ func _run_match(dt: float) -> void:
 	if zone.closing != crosshair.closing or zone.stage != _stage_seen:  # say it once, as it happens
 		_stage_seen = zone.stage
 		if zone.running:
-			crosshair.announce("가스가 다가와요" if zone.closing else "%d단계  ·  다음 원이 지도에 표시됐어요" % (zone.stage + 1))
+			crosshair.announce(tr("The gas is closing in") if zone.closing else tr("Stage %d  ·  The next circle is on your map") % (zone.stage + 1))
 	crosshair.closing = zone.closing
 	# In the small circles nobody hides: every so often the bots learn where the player is.
 	_hunt_t -= dt
@@ -2441,22 +2446,22 @@ func _on_bot_died(bot: Node3D) -> void:
 	_alive -= 1
 	if bot.felled:
 		if bot.global_position.distance_to(player.global_position) < 120.0:
-			crosshair.on_kill("봇이 봇을 잡았어요")
+			crosshair.on_kill(tr("A bot took out another bot"))
 	elif not bot.gassed:
 		kills += 1
 	else:
-		crosshair.on_kill("가스가 봇을 잡았어요")
+		crosshair.on_kill(tr("The gas took out a bot"))
 	crosshair.left = _alive
 	crosshair.kills = kills
 	if _alive == 0 and not _round_over:
-		crosshair.status = "승리"
-		crosshair.sub = "마지막까지 살아남았어요"
+		crosshair.status = tr("Victory")
+		crosshair.sub = tr("Last one standing")
 		_finish(true)
 
 
 func _on_player_died() -> void:
-	crosshair.status = "쓰러졌어요"
-	crosshair.sub = "%d명 중 %d등" % [BOT_COUNT + 1, _alive + 1]
+	crosshair.status = tr("You are out")
+	crosshair.sub = tr("Number {place} of {of}").format({"place": _alive + 1, "of": BOT_COUNT + 1})
 	_finish(false)
 
 
@@ -2584,15 +2589,15 @@ func _shots() -> void:
 					gun.fire()
 					await _frames(1)
 			if v[0] == "hud":  # everything the HUD can show at once
-				crosshair.on_kill("소총  ·  23 m")
-				crosshair.on_kill("저격총  ·  헤드샷  ·  61 m", true)
-				crosshair.announce("2단계  ·  다음 원이 지도에 표시됐어요")
+				crosshair.on_kill("%s  ·  23 m" % tr("Rifle"))
+				crosshair.on_kill("%s  ·  %s61 m" % [tr("Sniper"), tr("Headshot  ·  ")], true)
+				crosshair.announce(tr("Stage %d  ·  The next circle is on your map") % 2)
 				player.tac_left = 1.2
 				await _frames(6)
 			if v[0].begins_with("drop"):
 				gun.visible = false
 				crosshair.altitude = player.global_position.y - (0.0 if v[0] == "drop_plane" else 2.0)
-				crosshair.hint = "Space   뛰어내리기" if v[0] == "drop_plane" else "W A S D   방향"
+				crosshair.hint = tr("%s   Jump out") % "Space" if v[0] == "drop_plane" else tr("%s %s %s %s   Steer") % ["W", "A", "S", "D"]
 				player._chute.visible = v[0] != "drop_plane"
 				await _frames(4)
 			var staged: bool = v[0] == "gas" or v[0].begins_with("tacmap")

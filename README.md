@@ -2,7 +2,7 @@
 
 A single-player battle royale: you and 50 bots on one island, any time you feel like a match. You drop from a plane by day, and the last circle closes at night.
 
-![The town plaza at dusk, with an open crate and guns on the ground](docs/plaza_dusk.jpg)
+![The town plaza at dusk, with string lights over a crate and a bot](docs/plaza_dusk.jpg)
 
 | | | |
 |---|---|---|
@@ -14,7 +14,7 @@ A single-player battle royale: you and 50 bots on one island, any time you feel 
 - Bots loot, take cover, climb through windows, throw grenades and run from yours.
 - An island with a town, a fort, a harbour, an airstrip, a farm, a resort and more. Most houses can be entered.
 
-The game's text is in Korean for now. The controls are below, and an English version is one of the most useful things you could add.
+The game is in English and Korean. It starts in your computer's language, and Settings has the choice.
 
 ## Play
 
@@ -37,8 +37,6 @@ There is no download to install yet; the game runs from its source.
 
 `godot` is the Godot program; on a Mac that is `/Applications/Godot.app/Contents/MacOS/Godot`. It has only been played on a Mac with Apple silicon so far.
 
-The first item in the menu, 시작, starts a match.
-
 | Key | Does | Key | Does |
 |---|---|---|---|
 | W A S D | Move | 1, 2, 3 | First gun, second gun, knife |
@@ -48,7 +46,7 @@ The first item in the menu, 시작, starts a match.
 | Left, right mouse | Fire, aim | 4, Q | Put on an armour plate, use a medkit |
 | F | Open a crate, pick up a gun | Tab, M | Map while held, map on and off |
 
-Keys can be changed under 조작법 in the menu.
+Keys can be changed under Controls in the menu.
 
 ## Contribute
 

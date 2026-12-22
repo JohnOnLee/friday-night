@@ -64,15 +64,17 @@ func _draw() -> void:
 		draw_line(Vector2(map.position.x, g.y), Vector2(map.end.x, g.y), Color(1, 1, 1, 0.07), 1.0)
 	if wide:
 		for a: Dictionary in Island.AREAS:
-			var name_w := font.get_string_size(a["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u)).x
+			var name_w := font.get_string_size(tr(a["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u)).x
 			var at: Vector2 = to_map.call(a["at"]) + Vector2(-name_w * 0.5, -14.0 * u)
-			draw_string_outline(font, at, a["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), int(5.0 * u), Color(0, 0, 0, 0.7))
-			draw_string(font, at, a["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), Color.WHITE)
+			if not map.has_point(at) or not map.has_point(at + Vector2(name_w, 0)):
+				continue  # the lighthouse stands off the map's edge
+			draw_string_outline(font, at, tr(a["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), int(5.0 * u), Color(0, 0, 0, 0.7))
+			draw_string(font, at, tr(a["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), Color.WHITE)
 		if route.size() == 2:
 			draw_dashed_line(to_map.call(Vector2(route[0].x, route[0].z)), to_map.call(Vector2(route[1].x, route[1].z)), Color(1, 1, 1, 0.9), 2.5 * u, 10.0 * u)
 	else:
-		draw_string(font, to_map.call(Vector2(-7, 2)), "광장", HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), Color(1, 1, 1, 0.75))
-		draw_string(font, to_map.call(Vector2(62, 40)), "해변", HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * u), Color(1, 1, 1, 0.6))
+		draw_string(font, to_map.call(Vector2(-7, 2)), tr("Plaza"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), Color(1, 1, 1, 0.75))
+		draw_string(font, to_map.call(Vector2(62, 40)), tr("Beach"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * u), Color(1, 1, 1, 0.6))
 	if zone.running:
 		var c: Vector2 = to_map.call(zone.centre)
 		var zr: float = maxf(zone.radius, 0.3) * k
@@ -104,14 +106,14 @@ func _draw() -> void:
 	# the column on the right: the match so far, and what the marks mean
 	var x := map.end.x + 36.0 * u
 	var y := map.position.y + 30.0 * u
-	draw_string(font, Vector2(x, y), "전술 지도", HORIZONTAL_ALIGNMENT_LEFT, -1, int(30.0 * u), Color.WHITE)
+	draw_string(font, Vector2(x, y), tr("Tactical map"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(30.0 * u), Color.WHITE)
 	y += 46.0 * u
 	draw_rect(Rect2(x, y - 26.0 * u, 250.0 * u, 76.0 * u), PANEL)
-	draw_string(font, Vector2(x + 14.0 * u, y), zone.label() if zone.running else "원이 멈췄어요", HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * u), Color(0.6, 0.95, 1.0))
-	draw_string(font, Vector2(x + 14.0 * u, y + 34.0 * u), "생존 %d     처치 %d" % [left + 1, kills], HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * u), Color.WHITE)
+	draw_string(font, Vector2(x + 14.0 * u, y), zone.label() if zone.running else tr("The circle has stopped"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * u), Color(0.6, 0.95, 1.0))
+	draw_string(font, Vector2(x + 14.0 * u, y + 34.0 * u), tr("Alive %d     Kills %d") % [left + 1, kills], HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * u), Color.WHITE)
 	y += 96.0 * u
-	for row: Array in [[Color.WHITE, "지금 원"], [GOLD, "다음 원"], [Color(0.85, 0.16, 0.12), "가스"], [GOLD, "나"]]:
+	for row: Array in [[Color.WHITE, tr("Circle now")], [GOLD, tr("Next circle")], [Color(0.85, 0.16, 0.12), tr("Gas")], [GOLD, tr("You")]]:
 		draw_rect(Rect2(x, y - 13.0 * u, 16.0 * u, 16.0 * u), row[0])
 		draw_string(font, Vector2(x + 28.0 * u, y), row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * u), Color(1, 1, 1, 0.8))
 		y += 30.0 * u
-	draw_string(font, Vector2(x, map.end.y - 8.0 * u), "%s 누르는 동안  ·  %s 켜고 끄기  ·  Z 섬 전체 / 근처" % [Keys.label("map_hold"), Keys.label("map")], HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * u), Color(1, 1, 1, 0.5))
+	draw_string(font, Vector2(x, map.end.y - 8.0 * u), tr("%s while held  ·  %s on and off  ·  Z whole island / near by") % [Keys.label("map_hold"), Keys.label("map")], HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * u), Color(1, 1, 1, 0.5))

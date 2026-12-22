@@ -8,6 +8,10 @@ trap 'rm -rf "$out"' EXIT
 
 "$godot" --headless --path . --import > "$out/import.log" 2>&1 || { cat "$out/import.log"; echo "FAIL  import"; exit 1; }
 
+"$godot" --headless --path . --script tools/check_words.gd > "$out/words.log" 2>&1
+grep -E "^WORDS|^  " "$out/words.log" | grep -v " at: "
+grep -q "^WORDS.*-> ok" "$out/words.log" || { grep -E "ERROR" "$out/words.log"; echo "FAIL  words"; exit 1; }
+
 # name, and the words its output must hold when it has run to the end
 checks=("groundcheck|GROUND" "dropsim|DROP" "matchsim|MATCH end at")
 pids=()

@@ -38,17 +38,17 @@ const KNEEL_LEGS := [[1.66, -1.97], [0.72, -2.25]]  # one foot planted, the othe
 ## will have gone by the time a round gets there it allows for. grenades: how many of them carry one. wary: the chance it runs from one
 ## at its feet. stray: metres its own throw may miss by. blast: what its blast does to the player, as a share.
 const LEVELS := [
-	{  # 쉬움
+	{  # easy
 		"health": 100.0, "sight": 70.0, "view": 120.0, "hearing": 45.0, "reaction": 0.8,
 		"spread": 3.0, "damage": 8.0, "burst": 3, "shot_gap": 0.13, "pause": [1.2, 2.2],
 		"bursts": [1, 2], "hide": [1.5, 3.0], "lead": 0.6, "grenades": 0.35, "wary": 0.55, "stray": 2.6, "blast": 0.6, "walk": 2.0, "run": 4.6,
 	},
-	{  # 보통
+	{  # normal
 		"health": 100.0, "sight": 75.0, "view": 130.0, "hearing": 55.0, "reaction": 0.5,
 		"spread": 2.2, "damage": 10.0, "burst": 4, "shot_gap": 0.12, "pause": [0.9, 1.7],
 		"bursts": [2, 3], "hide": [1.2, 2.4], "lead": 0.85, "grenades": 0.5, "wary": 0.8, "stray": 1.8, "blast": 0.8, "walk": 2.2, "run": 5.0,
 	},
-	{  # 어려움
+	{  # hard
 		"health": 100.0, "sight": 85.0, "view": 140.0, "hearing": 65.0, "reaction": 0.3,
 		"spread": 1.5, "damage": 12.0, "burst": 5, "shot_gap": 0.11, "pause": [0.6, 1.2],
 		"bursts": [2, 4], "hide": [0.9, 1.8], "lead": 1.0, "grenades": 0.7, "wary": 0.95, "stray": 1.1, "blast": 1.0, "walk": 2.4, "run": 5.4,

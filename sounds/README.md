@@ -19,12 +19,12 @@ Each file is one shot, mono, 48 kHz, 16-bit, with the recording's own outdoor ta
 
 | File | Recorded gun | Used for |
 |---|---|---|
-| rifle_*.wav | AR-15 | 소총 |
-| pistol_*.wav | Walther PPQ | 권총 |
-| smg_*.wav | Carl Gustav M45 | 기관단총 |
-| sniper_*.wav | Savage 10 | 저격총 |
-| shotgun_*.wav | Mossberg | 산탄총 |
-| lmg_*.wav | AK-47 | 경기관총 |
+| rifle_*.wav | AR-15 | Rifle |
+| pistol_*.wav | Walther PPQ | Pistol |
+| smg_*.wav | Carl Gustav M45 | SMG |
+| sniper_*.wav | Savage 10 | Sniper |
+| shotgun_*.wav | Mossberg | Shotgun |
+| lmg_*.wav | AK-47 | LMG |
 | bot_1..3.wav | SKS | a bot's rifle |
 
 The empty `.gdignore` keeps Godot from importing this folder; the game reads the files itself.

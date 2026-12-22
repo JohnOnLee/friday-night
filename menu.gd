@@ -10,6 +10,7 @@ signal to_title
 signal changed(key: String)
 
 const DEFAULTS := {
+	"language": 0,  # which of LANGUAGES
 	"sens": 1.0,  # times the base mouse sensitivity
 	"ads_sens": 1.0,  # times that again while aiming
 	"fov": 60.0,  # vertical degrees
@@ -25,7 +26,8 @@ const DEFAULTS := {
 }
 const Weapons := preload("res://weapons.gd")
 const Keys := preload("res://keys.gd")
-const QUALITY_NAMES := ["높음", "중간", "낮음"]
+## The languages to choose from, each in its own words. The first follows the computer. A new one goes at the end.
+const LANGUAGES := [["", ""], ["en", "English"], ["ko", "한국어"]]
 const INK := Color("fff6e6")
 const GOLD := Color("ffc94a")
 
@@ -69,6 +71,8 @@ func load_settings() -> void:
 		var v: Variant = file.get_value("settings", key, DEFAULTS[key])
 		if typeof(v) == typeof(DEFAULTS[key]):
 			values[key] = v
+	if not file.has_section_key("settings", "language"):  # saved before there was a choice, by someone playing in Korean
+		values["language"] = 2
 	var saved := {}
 	if file.has_section("keys"):
 		for action: String in file.get_section_keys("keys"):
@@ -89,6 +93,12 @@ func set_value(key: String, v: Variant) -> void:
 	values[key] = v
 	changed.emit(key)
 	save_settings()
+
+
+## Puts the chosen language on. What the game says is written in English in the code; locale/ holds the others.
+func speak() -> void:
+	var code: String = LANGUAGES[clampi(int(values["language"]), 0, LANGUAGES.size() - 1)][0]
+	TranslationServer.set_locale(code if code != "" else OS.get_locale())
 
 
 # --- screens ------------------------------------------------------------------------------
@@ -152,7 +162,7 @@ func _lay_out() -> void:
 	_band = band
 	band.color = Color(0.03, 0.07, 0.11, 0.78)
 	band.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	band.offset_right = (1000.0 if screen == "guns" else 760.0 if screen == "settings" else 560.0) * u
+	band.offset_right = (1000.0 if screen == "guns" else 800.0 if screen == "settings" else 560.0) * u
 	band.mouse_filter = Control.MOUSE_FILTER_STOP  # what misses a button stops here and does not reach the game
 	band.mouse_force_pass_scroll_events = false
 	add_child(band)
@@ -171,27 +181,27 @@ func _lay_out() -> void:
 	match screen:
 		"title":
 			_label("FRIDAY NIGHT", 76.0, GOLD)
-			_label("금요일 밤의 한 판", 26.0, INK)
+			_label(tr("One match on a Friday night"), 26.0, INK)
 			_gap(36.0)
-			_button("시작", func() -> void: play.emit()).grab_focus()
-			_button("무기", open.bind("guns"))
-			_button("설정", open.bind("settings"))
-			_button("조작법", open.bind("controls"))
-			_button("끝내기", func() -> void: get_tree().quit())
+			_button(tr("Play"), func() -> void: play.emit()).grab_focus()
+			_button(tr("Weapons"), open.bind("guns"))
+			_button(tr("Settings"), open.bind("settings"))
+			_button(tr("Controls"), open.bind("controls"))
+			_button(tr("Quit"), func() -> void: get_tree().quit())
 		"pause":
-			_label("잠깐 멈춤", 60.0, INK)
+			_label(tr("Paused"), 60.0, INK)
 			_gap(30.0)
-			_button("계속하기", func() -> void: resume.emit()).grab_focus()
-			_button("새 판", func() -> void: restart.emit())
-			_button("무기", open.bind("guns"))
-			_button("설정", open.bind("settings"))
-			_button("조작법", open.bind("controls"))
-			_button("메인 메뉴", func() -> void: to_title.emit())
-			_button("끝내기", func() -> void: get_tree().quit())
+			_button(tr("Resume"), func() -> void: resume.emit()).grab_focus()
+			_button(tr("New match"), func() -> void: restart.emit())
+			_button(tr("Weapons"), open.bind("guns"))
+			_button(tr("Settings"), open.bind("settings"))
+			_button(tr("Controls"), open.bind("controls"))
+			_button(tr("Main menu"), func() -> void: to_title.emit())
+			_button(tr("Quit"), func() -> void: get_tree().quit())
 		"result":
 			var won: bool = _result["won"]
-			_label("승리" if won else "쓰러졌어요", 76.0, GOLD if won else Color("ff6b5a"))
-			_label("마지막까지 살아남았어요" if won else "%d명 중 %d등" % [_result["of"], _result["place"]], 28.0, INK)
+			_label(tr("Victory") if won else tr("You are out"), 76.0, GOLD if won else Color("ff6b5a"))
+			_label(tr("Last one standing") if won else tr("Number {place} of {of}").format(_result), 28.0, INK)
 			_gap(18.0)
 			var st: Dictionary = _result.get("stats", {})
 			var grid := GridContainer.new()
@@ -201,52 +211,54 @@ func _lay_out() -> void:
 			_column.add_child(grid)
 			var shots: int = st.get("shots", 0)
 			var rows := [
-				["처치", "%d" % _result["kills"]],
-				["버틴 시간", "%d:%02d" % [int(_result["seconds"]) / 60, int(_result["seconds"]) % 60]],
-				["준 피해", "%d" % int(st.get("damage", 0.0))],
-				["헤드샷", "%d" % st.get("heads", 0)],
-				["명중률", "%d%%" % (int(100.0 * st.get("hits", 0) / shots) if shots > 0 else 0)],
-				["가장 먼 처치", "%d m" % int(st.get("longest", 0.0))],
+				[tr("Kills"), "%d" % _result["kills"]],
+				[tr("Time survived"), "%d:%02d" % [int(_result["seconds"]) / 60, int(_result["seconds"]) % 60]],
+				[tr("Damage dealt"), "%d" % int(st.get("damage", 0.0))],
+				[tr("Headshots"), "%d" % st.get("heads", 0)],
+				[tr("Accuracy"), "%d%%" % (int(100.0 * st.get("hits", 0) / shots) if shots > 0 else 0)],
+				[tr("Longest kill"), "%d m" % int(st.get("longest", 0.0))],
 			]
 			for row: Array in rows:
 				grid.add_child(_text(row[0], 24.0, Color(INK, 0.7)))
 				grid.add_child(_text(row[1], 26.0, INK))
 			_gap(30.0)
-			_button("다시 하기", func() -> void: restart.emit()).grab_focus()
-			_button("메인 메뉴", func() -> void: to_title.emit())
-			_button("끝내기", func() -> void: get_tree().quit())
+			_button(tr("Play again"), func() -> void: restart.emit()).grab_focus()
+			_button(tr("Main menu"), func() -> void: to_title.emit())
+			_button(tr("Quit"), func() -> void: get_tree().quit())
 		"settings":
-			_label("설정", 60.0, INK)
+			_label(tr("Settings"), 60.0, INK)
 			_gap(20.0)
-			_slider("마우스 감도", "sens", 0.3, 3.0, 0.05, "%.2f×")
-			_slider("조준 중 감도", "ads_sens", 0.3, 1.5, 0.05, "%.2f×")
-			_slider("시야각 (세로)", "fov", 50.0, 90.0, 1.0, "%d°")
-			_slider("소리 크기", "volume", 0.0, 100.0, 5.0, "%d")
-			_cycle("봇 난이도", "difficulty", ["쉬움", "보통", "어려움"])
-			_cycle("판 길이 (다음 판부터)", "match_len", ["10분", "15분", "20분"])
-			_cycle("화질", "quality", QUALITY_NAMES)
-			_toggle("수직동기", "vsync")
-			_cycle("프레임 제한", "fps_cap", ["없음", "100", "120", "144"])
-			_toggle("걸을 때 화면 움직임", "view_motion")
-			_toggle("전체화면", "fullscreen")
-			_toggle("성능 정보 보기", "debug")
+			# named in both languages, for whoever cannot read the one that is on
+			_cycle("Language · 언어", "language", LANGUAGES.map(func(l: Array) -> String: return l[1] if l[1] != "" else tr("Same as the computer")))
+			_slider(tr("Mouse speed"), "sens", 0.3, 3.0, 0.05, "%.2f×")
+			_slider(tr("Mouse speed when aiming"), "ads_sens", 0.3, 1.5, 0.05, "%.2f×")
+			_slider(tr("View angle (vertical)"), "fov", 50.0, 90.0, 1.0, "%d°")
+			_slider(tr("Volume"), "volume", 0.0, 100.0, 5.0, "%d")
+			_cycle(tr("Bot difficulty"), "difficulty", [tr("Easy"), tr("Normal"), tr("Hard")])
+			_cycle(tr("Match length (next match)"), "match_len", [tr("10 min"), tr("15 min"), tr("20 min")])
+			_cycle(tr("Quality"), "quality", [tr("High"), tr("Medium"), tr("Low")])
+			_toggle(tr("Vertical sync"), "vsync")
+			_cycle(tr("Frame rate limit"), "fps_cap", [tr("None"), "100", "120", "144"])
+			_toggle(tr("View sways when walking"), "view_motion")
+			_toggle(tr("Fullscreen"), "fullscreen")
+			_toggle(tr("Show performance"), "debug")
 			_gap(24.0)
-			_button("뒤로", open.bind(_home)).grab_focus()
+			_button(tr("Back"), open.bind(_home)).grab_focus()
 		"guns":
-			_label("무기", 60.0, INK)
-			_label("권총과 단검으로 시작하고, 나머지는 상자에서 찾아요", 20.0, Color(INK, 0.7))
+			_label(tr("Weapons"), 60.0, INK)
+			_label(tr("You start with the pistol and the knife. The rest is in crates."), 20.0, Color(INK, 0.7))
 			_gap(10.0)
 			var table := GridContainer.new()
 			table.columns = 7
 			table.add_theme_constant_override("h_separation", int(16.0 * u))
 			table.add_theme_constant_override("v_separation", int(9.0 * u))
 			_column.add_child(table)
-			for head: String in ["", "피해", "연사", "사거리", "반동 제어", "기동성", "탄창 · 장전"]:
+			for head: String in ["", tr("Damage"), tr("Fire rate"), tr("Range"), tr("Recoil control"), tr("Mobility"), tr("Magazine · reload")]:
 				table.add_child(_text(head, 16.0, Color(INK, 0.6)))
 			for g: Dictionary in Weapons.LIST:
-				table.add_child(_text(g["name"], 22.0, GOLD))
+				table.add_child(_text(tr(g["name"]), 22.0, GOLD))
 				if g.has("melee"):
-					for cell: String in ["두 번에 처치", "", "%.1f m" % g["reach"], "", "가장 빠름", "소리 없음"]:
+					for cell: String in [tr("Kills in two hits"), "", "%.1f m" % g["reach"], "", tr("Fastest"), tr("Silent")]:
 						table.add_child(_text(cell, 16.0, INK))
 					continue
 				var reach: float = g["falloff"][1] if g.has("falloff") else 150.0
@@ -255,12 +267,12 @@ func _lay_out() -> void:
 				table.add_child(_bar(reach / 150.0))
 				table.add_child(_bar(1.0 - clampf((float(g["kick"]) + float(g["kick_side"])) / 3.0, 0.0, 0.9)))
 				table.add_child(_bar(remap(float(g["move"]), 0.84, 1.08, 0.1, 1.0)))
-				table.add_child(_text("%d발 · %.1f초" % [g["mag"], g["reload"]], 16.0, INK))
+				table.add_child(_text(tr("%d rounds · %.1f s") % [g["mag"], g["reload"]], 16.0, INK))
 			_gap(22.0)
-			_button("뒤로", open.bind(_home)).grab_focus()
+			_button(tr("Back"), open.bind(_home)).grab_focus()
 		"controls":
-			_label("조작법", 60.0, INK)
-			_label("바꿀 키를 고르고, 새 키나 마우스 버튼을 누르세요. 이미 쓰는 키를 고르면 서로 바뀌어요.", 20.0, Color(INK, 0.7))
+			_label(tr("Controls"), 60.0, INK)
+			_label(tr("Pick a key to change, then press the new key or mouse button. A key already in use swaps places."), 20.0, Color(INK, 0.7))
 			_gap(8.0)
 			var grid := GridContainer.new()
 			grid.columns = 4  # two lists side by side, read down the left one first
@@ -270,26 +282,26 @@ func _lay_out() -> void:
 			var half := ceili(Keys.ACTIONS.size() * 0.5)
 			for i in Keys.ACTIONS.size():
 				var a: Array = Keys.ACTIONS[i / 2 + (i % 2) * half]
-				grid.add_child(_text(a[1], 22.0, Color(INK, 0.8)))
+				grid.add_child(_text(tr(a[1]), 22.0, Color(INK, 0.8)))
 				var b := Button.new()
 				_styled(b, 22.0)
 				b.custom_minimum_size.x = 210.0 * u
-				b.text = "키를 누르세요" if _asking == a[0] else Keys.label(a[0])
+				b.text = tr("Press a key") if _asking == a[0] else Keys.label(a[0])
 				b.pressed.connect(func() -> void:
 					_asking = a[0]
-					b.text = "키를 누르세요")
+					b.text = tr("Press a key"))
 				grid.add_child(b)
 				if a[0] == _chosen:
 					b.grab_focus.call_deferred()
 			_gap(4.0)
-			_label("총 바꾸기: 마우스 휠      빠르게 달리기: 달리기 키 두 번      슬라이딩: 달리는 중 쭈그리기", 19.0, Color(INK, 0.7))
-			_label("메뉴: Esc      전체화면: F9      다른 화면으로: F10", 19.0, Color(INK, 0.7))
+			_label(tr("Change guns: mouse wheel      Sprint faster: sprint key twice      Slide: crouch while sprinting"), 19.0, Color(INK, 0.7))
+			_label(tr("Menu: Esc      Fullscreen: F9      Next screen: F10"), 19.0, Color(INK, 0.7))
 			_gap(8.0)
-			_button("처음 키로 되돌리기", func() -> void:
+			_button(tr("Reset all keys"), func() -> void:
 				Keys.bound = Keys.defaults()
 				save_settings()
 				_build())
-			var leave := _button("뒤로", open.bind(_home))
+			var leave := _button(tr("Back"), open.bind(_home))
 			if _chosen == "":
 				leave.grab_focus()
 
@@ -367,7 +379,7 @@ func _row(text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", int(18.0 * _u()))
 	var name := _text(text, 24.0, INK)
-	name.custom_minimum_size.x = 250.0 * _u()
+	name.custom_minimum_size.x = 300.0 * _u()
 	row.add_child(name)
 	_column.add_child(row)
 	return row
@@ -391,7 +403,7 @@ func _slider(text: String, key: String, low: float, high: float, step: float, fo
 
 
 func _toggle(text: String, key: String) -> void:
-	_cycle(text, key, ["끔", "켬"])
+	_cycle(text, key, [tr("Off"), tr("On")])
 
 
 ## A button that steps through `names` on each press. A yes/no setting is one with two names.
@@ -403,9 +415,14 @@ func _cycle(text: String, key: String, names: Array) -> void:
 	b.text = names[int(values[key])]
 	b.pressed.connect(func() -> void:
 		var next := (int(values[key]) + 1) % names.size()
+		_chosen = key
 		b.text = names[next]
-		set_value(key, next == 1 if typeof(DEFAULTS[key]) == TYPE_BOOL else next))
+		set_value(key, next == 1 if typeof(DEFAULTS[key]) == TYPE_BOOL else next)
+		if key == "language":  # every word on the screen changes
+			_build.call_deferred())
 	row.add_child(b)
+	if key == _chosen:
+		b.grab_focus.call_deferred()
 
 
 func _input(e: InputEvent) -> void:

@@ -24,7 +24,7 @@ const BLOOMS := [Color("d95f9a"), Color("f2d34f"), Color("e2574c"), Color("f4f1e
 const PAINTS := [Color("c8553d"), Color("3f8fb0"), Color("d9a441"), Color("5fa36a")]
 
 ## How far from its middle each area is built up; huts and hamlets of the open country keep outside it.
-const REACH := {"요새": 66.0, "항구": 84.0, "채석장": 72.0, "언덕 마을": 52.0, "활주로": 88.0, "농장": 78.0, "리조트": 66.0, "야자 숲": 34.0}
+const REACH := {"Fort": 66.0, "Harbour": 84.0, "Quarry": 72.0, "Hill Village": 52.0, "Airstrip": 88.0, "Farm": 78.0, "Resort": 66.0, "Palm Grove": 34.0}
 
 ## Paved ground, for footsteps: [area on the map], filled as it is laid.
 static var paved: Array[Rect2] = []
@@ -41,21 +41,21 @@ static func dress(name: String, big: Kit, near: Kit) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
 	match name:
-		"요새":
+		"Fort":
 			_fort(big, near, c, rng)
-		"항구":
+		"Harbour":
 			_harbour(big, near, c, rng)
-		"채석장":
+		"Quarry":
 			_quarry(big, near, c, rng)
-		"언덕 마을":
+		"Hill Village":
 			_village(big, near, c, rng)
-		"활주로":
+		"Airstrip":
 			_airstrip(big, near, c, rng)
-		"농장":
+		"Farm":
 			_farm(big, near, c, rng)
-		"리조트":
+		"Resort":
 			_resort(big, near, c, rng)
-		"야자 숲":
+		"Palm Grove":
 			_palms(big, near, c, rng)
 	for s: Array in big.solids + big.loose + near.solids + near.loose:
 		var half: Vector3 = s[1] * 0.5 + Vector3(0.9, 0, 0.9)
@@ -793,7 +793,7 @@ static func _harbour(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator
 	for s: Array in [[14.0, -36.0], [16.4, -37.0], [-24.0, -35.0], [-26.5, -36.5], [-40.0, -40.0], [66.0, -46.0]]:
 		_stack(k, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(c.x + s[0], top, c.y + s[1])), rng)
 	for s: Array in [[-44.0, -14.0], [44.0, -14.0], [28.0, 10.0], [-14.0, 26.0], [48.0, 26.0], [-46.0, 30.0]]:
-		if _open("항구", c, c + Vector2(s[0], s[1]), 2.0):
+		if _open("Harbour", c, c + Vector2(s[0], s[1]), 2.0):
 			_stack(k, _at(c + Vector2(s[0], s[1]), rng.randf() * TAU), rng)
 	for i in 5:  # lobster pots and nets by the west pier
 		k.xf = Transform3D(Basis(Vector3.UP, 0.2 * i), Vector3(c.x - 45.0 + (i % 3) * 1.1, top + 0.3 + (i / 3) * 0.6, c.y - 50.5))
@@ -956,17 +956,17 @@ static func _village(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator
 	k.xf = Transform3D.IDENTITY
 	k = near
 	for s: Array in [[15.5, 9.0, 0.0], [-14.5, 11.0, 0.8], [-12.0, -14.0, 0.2]]:
-		if _open("언덕 마을", c, c + Vector2(s[0], s[1]), 1.5):
+		if _open("Hill Village", c, c + Vector2(s[0], s[1]), 1.5):
 			_shade(k, _at(c + Vector2(s[0], s[1]), s[2]), 4.4, 3.2, true, rng)
 	for n in 26:  # flower beds and pots along the edge of the square
 		var a := TAU * n / 26.0
 		var p := c + Vector2(cos(a), sin(a)) * rng.randf_range(17.5, 19.5)
-		if _open("언덕 마을", c, p, 0.8) and _road_gap(p) > 3.6:
+		if _open("Hill Village", c, p, 0.8) and _road_gap(p) > 3.6:
 			_blooms(k, _at(p).origin, rng.randf_range(0.8, 1.3), BLOOMS[rng.randi() % 4], rng)
 	for n in 60:
 		var a := rng.randf() * TAU
 		var p := c + Vector2(cos(a), sin(a)) * rng.randf_range(20.0, 46.0)
-		if n < 24 and _open("언덕 마을", c, p, 4.4) and _road_gap(p) > 5.0:
+		if n < 24 and _open("Hill Village", c, p, 4.4) and _road_gap(p) > 5.0:
 			_cypress(k, p, rng.randf_range(5.0, 8.0))
 	for w: Array in [[Vector2(-40, 12), Vector2(-34, 30)], [Vector2(8, 41), Vector2(30, 36)], [Vector2(-42, -26), Vector2(-28, -38)], [Vector2(32, -34), Vector2(42, -20)], [Vector2(-30, 38), Vector2(-12, 43)]]:
 		_low_wall(k, c + w[0], c + w[1], 1.1, stone, rng)
@@ -1042,7 +1042,7 @@ static func _airstrip(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerato
 	truck(k, _at(c + Vector2(20, -8), 0.2), PALE, "tank")
 	truck(k, _at(c + Vector2(48, 62), 1.8), OLIVE, "flat")
 	for s: Array in [[24.0, 20.0], [23.0, -25.0], [21.5, -27.0], [44.0, 52.0], [25.5, 52.0]]:
-		if _open("활주로", c, c + Vector2(s[0], s[1]), 1.6):
+		if _open("Airstrip", c, c + Vector2(s[0], s[1]), 1.6):
 			_stack(k, _at(c + Vector2(s[0], s[1]), rng.randf() * TAU), rng)
 	for i in 8:
 		_drum(k, _at(c + Vector2(24.0 + (i % 4) * 0.72, -52.5 + (i / 4) * 0.72)).origin, PAINTS[i % 2])
@@ -1140,7 +1140,7 @@ static func _farm(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator) -
 			var x := a.x + 3.0
 			while x < b.x - 2.0:
 				var p := Vector2(x, z)
-				if _road_gap(p) > 5.0 and _open("농장", c, p, 5.0) and Island.steep(p.x, p.y) < 0.12:
+				if _road_gap(p) > 5.0 and _open("Farm", c, p, 5.0) and Island.steep(p.x, p.y) < 0.12:
 					var crop: Color = field[2]
 					k.xf = _at(p)
 					if float(field[3]) > 0.7:
@@ -1162,7 +1162,7 @@ static func _farm(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator) -
 	k.box(Vector3(0, 1.15, -0.8), Vector3(1.4, 0.7, 2.2), Color("d9b34a"))
 	k.block(Vector3(0, 0.8, -0.8), Vector3(1.8, 1.5, 2.8))
 	for s: Array in [[14.0, 10.0, 0.4], [16.2, 11.0, 0.5], [15.2, 13.0, 1.9], [-28.0, 4.0, 0.9], [-30.5, 5.5, 1.1]]:  # round bales
-		if not _open("농장", c, c + Vector2(s[0], s[1]), 1.2):
+		if not _open("Farm", c, c + Vector2(s[0], s[1]), 1.2):
 			continue
 		k.xf = _at(c + Vector2(s[0], s[1]), s[2], 0.75)
 		k.tube(Vector3(-0.7, 0, 0), Vector3(0.7, 0, 0), 0.85, 0.85, 11, Color("d9b34a"))
@@ -1194,7 +1194,7 @@ static func _farm(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator) -
 	k.xf = Transform3D.IDENTITY
 	for i in 5:
 		var p := c + Vector2(-10.0 + i * 3.2, -31.0)
-		if _open("농장", c, p, 4.0):
+		if _open("Farm", c, p, 4.0):
 			_cypress(k, p, rng.randf_range(6.0, 8.0))
 
 
@@ -1284,7 +1284,7 @@ static func _resort(big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator)
 	k.xf = Transform3D.IDENTITY
 	for n in 24:
 		var p := c + Vector2(-28.0 + (n % 12) * 5.1, -22.6 if n < 12 else 23.2)
-		if _open("리조트", c, p, 1.0):
+		if _open("Resort", c, p, 1.0):
 			_blooms(k, _at(p).origin, rng.randf_range(0.9, 1.4), BLOOMS[rng.randi() % 4], rng)
 	truck(k, _at(c + Vector2(42, -30), 0.0), PALE, "flat")
 
@@ -1332,7 +1332,7 @@ static func _palms(_big: Kit, near: Kit, c: Vector2, rng: RandomNumberGenerator)
 	for n in 40:  # ferns under the palms
 		var a := rng.randf() * TAU
 		var p := c + Vector2(cos(a), sin(a)) * rng.randf_range(8.0, 50.0)
-		if not _open("야자 숲", c, p, 2.0) or Island.shore(p.x, p.y) < 12.0 or _road_gap(p) < 4.0:
+		if not _open("Palm Grove", c, p, 2.0) or Island.shore(p.x, p.y) < 12.0 or _road_gap(p) < 4.0:
 			continue
 		var foot := _at(p).origin
 		for i in 6:

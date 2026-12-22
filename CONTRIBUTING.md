@@ -4,7 +4,7 @@ Small fixes can go straight to a pull request. For something bigger, such as a n
 
 ## Good places to start
 
-- **English text.** Every string the player sees is Korean and written where it is used, mostly in `menu.gd`, `crosshair.gd`, `keys.gd`, `loot.gd` and `weapons.gd`. There is no translation set-up yet.
+- **Your language.** See [Translating](#translating); it takes one text file.
 - **Windows and Linux.** The game has only been played on a Mac. Reports of what works and what does not are useful on their own.
 - **Bots.** Tell us when one gets stuck, walks into something or does something no player would, with the place on the map.
 - **Places.** `places.gd` dresses the areas of the island and `rooms.gd` furnishes the houses. Both are lists of small shapes, so a new prop is a few lines.
@@ -24,9 +24,21 @@ Almost everything is built in code when the game starts; there is one scene, `ma
 | `bot.gd`, `bot_model.gd` | How bots think, how they look |
 | `loot.gd`, `zone.gd` | Crates and pick-ups, the closing circle |
 | `menu.gd`, `crosshair.gd`, `minimap.gd`, `tacmap.gd` | Menus, the display in play, the maps |
+| `locale/` | What the game says, in every language but English |
 | `sfx.gd`, `tools/bake_sounds.py` | Playing sounds, making them |
 
 `sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files.
+
+## Translating
+
+The code says everything in English, inside `tr("...")`, and `locale/` has a file for each other language. To add one:
+
+1. Copy `locale/ko.po` to your language's code, such as `locale/es.po`, set `Language:` at the top, and fill in every `msgstr`. Keep each `%d`, `%s` and `{name}`.
+2. Add the file to `locale/translations` in `project.godot`.
+3. Add the language at the end of `LANGUAGES` in `menu.gd`, named in its own words.
+4. Look at it: `godot --path . -- --menushots --lang=es` saves every menu to `shots/`.
+
+If you add or change words in the code, change them in every file in `locale/` too. The check below says which are missing.
 
 ## Checking a change
 
@@ -34,7 +46,7 @@ Almost everything is built in code when the game starts; there is one scene, `ma
 tools/check.sh
 ```
 
-This runs without a window in a few minutes: the land, the drop from the plane, and one whole match between bots, and it fails on any script error. Set `GODOT` if your Godot is not called `godot`. The same checks run on every pull request.
+This runs without a window in a few minutes: the words in every language, the land, the drop from the plane, and one whole match between bots, and it fails on any script error. Set `GODOT` if your Godot is not called `godot`. The same checks run on every pull request.
 
 If you changed how shooting, moving or the menus work, also run the self-test. It opens a window, plays the game by itself for about three minutes and ends with `SELFTEST PASSED`:
 
