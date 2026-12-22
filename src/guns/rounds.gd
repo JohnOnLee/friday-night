@@ -6,7 +6,7 @@ extends Node3D
 ## All of them are drawn in two calls: a bright streak that flies with the round, and a thin wake it
 ## leaves behind, which on a sniper rifle hangs in the air for a moment and shows where the shot came from.
 
-const Weapons := preload("res://weapons.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
 const FALL := 9.8
 const REACH := 420.0  # metres after which a round is forgotten
 const SHOWN := 192  # the most streaks and wakes drawn at once

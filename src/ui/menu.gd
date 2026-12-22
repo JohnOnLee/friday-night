@@ -24,8 +24,8 @@ const DEFAULTS := {
 	"fullscreen": true,
 	"debug": false,
 }
-const Weapons := preload("res://weapons.gd")
-const Keys := preload("res://keys.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
+const Keys := preload("res://src/ui/keys.gd")
 ## The languages to choose from, each in its own words. The first follows the computer. A new one goes at the end.
 const LANGUAGES := [["", ""], ["en", "English"], ["ko", "한국어"]]
 const INK := Color("fff6e6")

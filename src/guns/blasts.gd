@@ -4,10 +4,10 @@ extends Node3D
 ## holding on longer leaves less time to run from it. A blast goes through nothing: a wall, a trunk or a
 ## crate between it and a body saves the body.
 
-const Sfx := preload("res://sfx.gd")
-const Kit := preload("res://mesh_kit.gd")
-const GunModel := preload("res://gun_model.gd")
-const Keys := preload("res://keys.gd")
+const Sfx := preload("res://src/sfx.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
+const GunModel := preload("res://src/guns/gun_model.gd")
+const Keys := preload("res://src/ui/keys.gd")
 const FUSE := 3.6
 const FALL := 13.0  # a little over nature's, so an arc is quick
 const THROW := 17.0  # metres a second

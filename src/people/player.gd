@@ -10,10 +10,10 @@ signal landed(speed: float)
 signal hurt_from(from: Vector3)
 signal died
 
-const Sfx := preload("res://sfx.gd")
-const Ground := preload("res://ground.gd")
-const Keys := preload("res://keys.gd")
-const Kit := preload("res://mesh_kit.gd")
+const Sfx := preload("res://src/sfx.gd")
+const Ground := preload("res://src/world/ground.gd")
+const Keys := preload("res://src/ui/keys.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
 const JOG := 5.6
 const SPRINT := 7.6
 const TAC_SPRINT := 9.4  # the short faster sprint, gun held up out of the way

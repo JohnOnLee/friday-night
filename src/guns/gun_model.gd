@@ -2,7 +2,7 @@ extends RefCounted
 ## The shape of every gun, in one place: the one in the player's hands, in a bot's, and on the ground
 ## are the same. A gun points along -z with its grip under the origin, in metres.
 
-const Kit := preload("res://mesh_kit.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
 const METAL := Color("2f353b")
 const DARK := Color("1c1f22")
 const EDGE := Color("454d55")  # worn edges and small bright parts

@@ -1,8 +1,8 @@
 extends Control
 ## The full map, up while Tab is held or after M. North is up. The game keeps running under it.
 
-const Island := preload("res://island.gd")
-const Keys := preload("res://keys.gd")
+const Island := preload("res://src/world/island.gd")
+const Keys := preload("res://src/ui/keys.gd")
 const PANEL := Color(0.04, 0.07, 0.09, 0.9)
 const GOLD := Color(1.0, 0.79, 0.29)
 

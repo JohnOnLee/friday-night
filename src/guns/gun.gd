@@ -8,14 +8,14 @@ signal hit_confirmed(kind: String)  # "body", "limb", "head", "kill", "headkill"
 signal fired
 signal kill_made(head: bool, metres: float, by: String)
 
-const Weapons := preload("res://weapons.gd")
-const Kit := preload("res://mesh_kit.gd")
-const Model := preload("res://gun_model.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
+const Model := preload("res://src/guns/gun_model.gd")
 const GLOVE := Color("2b2d31")
 const SLEEVE := Color("59663c")
-const Sfx := preload("res://sfx.gd")
-const Ground := preload("res://ground.gd")
-const Keys := preload("res://keys.gd")
+const Sfx := preload("res://src/sfx.gd")
+const Ground := preload("res://src/world/ground.gd")
+const Keys := preload("res://src/ui/keys.gd")
 ## Scenery and hit zones, not the bots' walking capsules.
 const MEETS := 1 | 4 | 8 | 16 | 32
 ## Which result of a shot counts for more, when several pellets land.

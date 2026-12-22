@@ -7,25 +7,22 @@ Small fixes can go straight to a pull request. For something bigger, such as a n
 - **Your language.** See [Translating](#translating); it takes one text file.
 - **Windows and Linux.** The game has only been played by hand on a Mac. Reports of what works and what does not are useful on their own.
 - **Bots.** Tell us when one gets stuck, walks into something or does something no player would, with the place on the map.
-- **Places.** `places.gd` dresses the areas of the island and `rooms.gd` furnishes the houses. Both are lists of small shapes, so a new prop is a few lines.
+- **Places.** `src/world/places.gd` dresses the areas of the island and `src/world/rooms.gd` furnishes the houses. Both are lists of small shapes, so a new prop is a few lines.
 
 ## Where things are
 
 Almost everything is built in code when the game starts; there is one scene, `main.tscn`, and hardly any asset files.
 
-| File | Holds |
+| Where | Holds |
 |---|---|
-| `town.gd` | The start of everything: the town, the match, the scripted checks |
-| `island.gd`, `ground.gd` | The land, and the mesh bots find their way on |
-| `places.gd`, `rooms.gd` | What stands in each area and in each house |
-| `player.gd`, `keys.gd` | Moving, health and armour; the keys |
-| `gun.gd`, `weapons.gd`, `gun_model.gd` | The gun in hand, every gun's numbers, every gun's shape |
-| `rounds.gd`, `blasts.gd` | Bullets in the air, grenades |
-| `bot.gd`, `bot_model.gd` | How bots think, how they look |
-| `loot.gd`, `zone.gd` | Crates and pick-ups, the closing circle |
-| `menu.gd`, `crosshair.gd`, `minimap.gd`, `tacmap.gd` | Menus, the display in play, the maps |
+| `src/town.gd` | The start of everything: the town, the match, the scripted checks |
+| `src/world/` | The land (`island.gd`, `ground.gd`), what stands in each area and house (`places.gd`, `rooms.gd`), crates and pick-ups (`loot.gd`), the closing circle (`zone.gd`), the shapes all of it is built from (`mesh_kit.gd`) |
+| `src/people/` | You (`player.gd`), the bots: how they think and how they look (`bot.gd`, `bot_model.gd`), the practice dummies (`target.gd`) |
+| `src/guns/` | The gun in hand (`gun.gd`), every gun's numbers and shape (`weapons.gd`, `gun_model.gd`), bullets in the air (`rounds.gd`), grenades (`blasts.gd`) |
+| `src/ui/` | Menus, the display in play, both maps, which key does what (`menu.gd`, `crosshair.gd`, `minimap.gd`, `tacmap.gd`, `keys.gd`) |
+| `src/sfx.gd`, `sounds/` | Playing sounds, and the sounds |
 | `locale/` | What the game says, in every language but English |
-| `sfx.gd`, `tools/bake_sounds.py` | Playing sounds, making them |
+| `tools/` | Making the sounds, checking the game, building it |
 
 `sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files, then run `godot --headless --path . --import`.
 
@@ -35,7 +32,7 @@ The code says everything in English, inside `tr("...")`, and `locale/` has a fil
 
 1. Copy `locale/ko.po` to your language's code, such as `locale/es.po`, set `Language:` at the top, and fill in every `msgstr`. Keep each `%d`, `%s` and `{name}`.
 2. Add the file to `locale/translations` in `project.godot`.
-3. Add the language at the end of `LANGUAGES` in `menu.gd`, named in its own words.
+3. Add the language at the end of `LANGUAGES` in `src/ui/menu.gd`, named in its own words.
 4. Look at it: `godot --path . -- --menushots --lang=es` saves every menu to `shots/`.
 
 If you add or change words in the code, change them in every file in `locale/` too. The check below says which are missing.

@@ -22,7 +22,7 @@ const TIMES := [
 const START_RADIUS := 560.0  # the whole island
 const START_CENTRE := Vector2(-360.0, -20.0)
 const TOWN_CENTRE := Vector2(8.0, -3.0)
-const Island := preload("res://island.gd")
+const Island := preload("res://src/world/island.gd")
 ## The last circles end somewhere on the open plaza, never inside a wall.
 const END_AREA := Rect2(-16.0, -15.0, 44.0, 33.0)
 

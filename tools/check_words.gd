@@ -2,19 +2,18 @@ extends SceneTree
 ## Every word the player can see has to be in every file in locale/, with the same blanks in the same order.
 ## godot --headless --path . --script tools/check_words.gd
 
-const Weapons := preload("res://weapons.gd")
-const Keys := preload("res://keys.gd")
-const Island := preload("res://island.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
+const Keys := preload("res://src/ui/keys.gd")
+const Island := preload("res://src/world/island.gd")
 
 
 func _init() -> void:
 	var words := {}  # each one, and where it was found
 	# what stands in the code inside tr() or translate()
 	var call := RegEx.create_from_string("(?:\\btr|\\btranslate)\\(\"((?:[^\"\\\\]|\\\\.)*)\"\\)")
-	for file in DirAccess.get_files_at("res://"):
-		if file.ends_with(".gd"):
-			for m in call.search_all(FileAccess.get_file_as_string("res://" + file)):
-				words[m.get_string(1).c_unescape()] = file
+	for file in _scripts("res://src"):
+		for m in call.search_all(FileAccess.get_file_as_string(file)):
+			words[m.get_string(1).c_unescape()] = file.get_file()
 	# what stands in tables and is looked up by name
 	for g: Dictionary in Weapons.LIST:
 		words[g["name"]] = "weapons.gd"
@@ -54,3 +53,13 @@ func _init() -> void:
 				bad += 1
 	print("WORDS %d, in every language -> %s" % [words.size(), "ok" if bad == 0 else "FAIL"])
 	quit(0 if bad == 0 else 1)
+
+
+func _scripts(folder: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for file in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			found.append(folder.path_join(file))
+	for inner in DirAccess.get_directories_at(folder):
+		found.append_array(_scripts(folder.path_join(inner)))
+	return found

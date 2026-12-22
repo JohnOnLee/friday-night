@@ -9,11 +9,11 @@ extends CharacterBody3D
 
 signal died
 
-const Model := preload("res://bot_model.gd")
-const Sfx := preload("res://sfx.gd")
-const Island := preload("res://island.gd")
-const Ground := preload("res://ground.gd")
-const Weapons := preload("res://weapons.gd")
+const Model := preload("res://src/people/bot_model.gd")
+const Sfx := preload("res://src/sfx.gd")
+const Island := preload("res://src/world/island.gd")
+const Ground := preload("res://src/world/ground.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
 const WORLD := 1  # scenery and the player
 const BODIES := 2  # bots' own movement capsules
 const HITBOX := 4  # what the player's shots hit

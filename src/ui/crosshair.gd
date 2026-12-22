@@ -4,7 +4,7 @@ extends Control
 ## visual half of a hit landing: white for the body, grey for a limb, gold for the head,
 ## red and larger for a kill.
 
-const Keys := preload("res://keys.gd")
+const Keys := preload("res://src/ui/keys.gd")
 const COLORS := {
 	"body": Color.WHITE, "plate": Color.WHITE, "limb": Color(0.75, 0.78, 0.8), "head": Color(1.0, 0.82, 0.25),
 	"kill": Color(1.0, 0.25, 0.2), "headkill": Color(1.0, 0.25, 0.2),

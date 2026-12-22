@@ -3,7 +3,7 @@ extends RefCounted
 ## against a wall. Doors, windows, the foot of the stair and the way between them stay clear, because the
 ## bots' walking mesh does not know about furniture: they steer round it, as they do round rocks.
 
-const Kit := preload("res://mesh_kit.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
 const WOOD := Color("9a6b42")
 const DARK := Color("4a3a2e")
 const PALE := Color("efe6d6")

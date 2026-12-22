@@ -7,618 +7,618 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: blasts.gd
+#: src/guns/blasts.gd
 msgid "Grenade"
 msgstr "수류탄"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "You are in the gas  ·  Get inside the circle"
 msgstr "가스 안이에요  ·  원 안으로 들어가요"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Putting on a plate…"
 msgstr "방탄판 끼는 중…"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Out of ammo"
 msgstr "탄약이 없어요"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "%s  Reload"
 msgstr "%s  장전"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Plates %d"
 msgstr "방탄판 %d"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Healing…"
 msgstr "회복 중…"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Medkits %d"
 msgstr "회복 %d"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Reloading…"
 msgstr "장전 중…"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Alive %d"
 msgstr "생존 %d"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Kills %d"
 msgstr "처치 %d"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Height"
 msgstr "고도"
 
-#: crosshair.gd
+#: src/ui/crosshair.gd
 msgid "Melee"
 msgstr "근접"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Hill Village"
 msgstr "언덕 마을"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Palm Grove"
 msgstr "야자 숲"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Quarry"
 msgstr "채석장"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Airstrip"
 msgstr "활주로"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Resort"
 msgstr "리조트"
 
-#: island.gd
+#: src/world/island.gd
 msgid "Town"
 msgstr "마을"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Fort"
 msgstr "요새"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Harbour"
 msgstr "항구"
 
-#: island.gd places.gd town.gd
+#: src/world/island.gd places.gd town.gd
 msgid "Farm"
 msgstr "농장"
 
-#: island.gd zone.gd
+#: src/world/island.gd zone.gd
 msgid "Lighthouse"
 msgstr "등대"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Jump · climb · parachute"
 msgstr "점프 · 넘기 · 낙하산"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Grenade · hold to aim"
 msgstr "수류탄 · 누르고 겨누기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Open crate · take gun"
 msgstr "상자 열기 · 총 줍기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Crouch · slide"
 msgstr "쭈그리기 · 슬라이딩"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Crouch while held"
 msgstr "누르는 동안 쭈그리기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Sprint · hold breath"
 msgstr "달리기 · 숨 참기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Map while held"
 msgstr "누르는 동안 지도"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Map on and off"
 msgstr "지도 켜고 끄기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Right mouse"
 msgstr "마우스 오른쪽"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Middle mouse"
 msgstr "마우스 가운데"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Side mouse 1"
 msgstr "마우스 옆 1"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Side mouse 2"
 msgstr "마우스 옆 2"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Put on a plate"
 msgstr "방탄판 끼기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Left mouse"
 msgstr "마우스 왼쪽"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Take out the knife"
 msgstr "단검 들기"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Melee attack"
 msgstr "근접 공격"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Medkit"
 msgstr "회복 키트"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "First gun"
 msgstr "첫째 총"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Second gun"
 msgstr "둘째 총"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Forward"
 msgstr "앞으로"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Right"
 msgstr "오른쪽"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Left"
 msgstr "왼쪽"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Fire"
 msgstr "발사"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Aim"
 msgstr "조준"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Reload"
 msgstr "장전"
 
-#: keys.gd
+#: src/ui/keys.gd
 msgid "Backward"
 msgstr "뒤로"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "%s ammo +%d"
 msgstr "%s 탄약 +%d"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "Medkit +1"
 msgstr "회복 키트 +1"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "Plate +1"
 msgstr "방탄판 +1"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "Grenade +1"
 msgstr "수류탄 +1"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "Pick up %s"
 msgstr "%s 줍기"
 
-#: loot.gd
+#: src/world/loot.gd
 msgid "Open crate"
 msgstr "상자 열기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Change guns: mouse wheel      Sprint faster: sprint key twice      Slide: crouch while sprinting"
 msgstr "총 바꾸기: 마우스 휠      빠르게 달리기: 달리기 키 두 번      슬라이딩: 달리는 중 쭈그리기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Pick a key to change, then press the new key or mouse button. A key already in use swaps places."
 msgstr "바꿀 키를 고르고, 새 키나 마우스 버튼을 누르세요. 이미 쓰는 키를 고르면 서로 바뀌어요."
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Menu: Esc      Fullscreen: F9      Next screen: F10"
 msgstr "메뉴: Esc      전체화면: F9      다른 화면으로: F10"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "You start with the pistol and the knife. The rest is in crates."
 msgstr "권총과 단검으로 시작하고, 나머지는 상자에서 찾아요"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Match length (next match)"
 msgstr "판 길이 (다음 판부터)"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "Last one standing"
 msgstr "마지막까지 살아남았어요"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "View sways when walking"
 msgstr "걸을 때 화면 움직임"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "%d rounds · %.1f s"
 msgstr "%d발 · %.1f초"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "One match on a Friday night"
 msgstr "금요일 밤의 한 판"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Reset all keys"
 msgstr "처음 키로 되돌리기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "View angle (vertical)"
 msgstr "시야각 (세로)"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Show performance"
 msgstr "성능 정보 보기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Longest kill"
 msgstr "가장 먼 처치"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Mouse speed when aiming"
 msgstr "조준 중 감도"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Magazine · reload"
 msgstr "탄창 · 장전"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Kills in two hits"
 msgstr "두 번에 처치"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Press a key"
 msgstr "키를 누르세요"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Mouse speed"
 msgstr "마우스 감도"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Frame rate limit"
 msgstr "프레임 제한"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Paused"
 msgstr "잠깐 멈춤"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Main menu"
 msgstr "메인 메뉴"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "You are out"
 msgstr "쓰러졌어요"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Time survived"
 msgstr "버틴 시간"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Play again"
 msgstr "다시 하기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Volume"
 msgstr "소리 크기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Bot difficulty"
 msgstr "봇 난이도"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Recoil control"
 msgstr "반동 제어"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Fastest"
 msgstr "가장 빠름"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Silent"
 msgstr "소리 없음"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Resume"
 msgstr "계속하기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Damage dealt"
 msgstr "준 피해"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Vertical sync"
 msgstr "수직동기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Fullscreen"
 msgstr "전체화면"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Controls"
 msgstr "조작법"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Quit"
 msgstr "끝내기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "New match"
 msgstr "새 판"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Headshots"
 msgstr "헤드샷"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Accuracy"
 msgstr "명중률"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Hard"
 msgstr "어려움"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "10 min"
 msgstr "10분"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "15 min"
 msgstr "15분"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "20 min"
 msgstr "20분"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Range"
 msgstr "사거리"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Mobility"
 msgstr "기동성"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Play"
 msgstr "시작"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Weapons"
 msgstr "무기"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Settings"
 msgstr "설정"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "Victory"
 msgstr "승리"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Kills"
 msgstr "처치"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Easy"
 msgstr "쉬움"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Normal"
 msgstr "보통"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Quality"
 msgstr "화질"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "None"
 msgstr "없음"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Back"
 msgstr "뒤로"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Damage"
 msgstr "피해"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Fire rate"
 msgstr "연사"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "Off"
 msgstr "끔"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "On"
 msgstr "켬"
 
-#: menu.gd town.gd
+#: src/ui/menu.gd town.gd
 msgid "Number {place} of {of}"
 msgstr "{of}명 중 {place}등"
 
-#: menu.gd
+#: src/ui/menu.gd
 msgid "Same as the computer"
 msgstr "컴퓨터와 같게"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "%s while held  ·  %s on and off  ·  Z whole island / near by"
 msgstr "%s 누르는 동안  ·  %s 켜고 끄기  ·  Z 섬 전체 / 근처"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Alive %d     Kills %d"
 msgstr "생존 %d     처치 %d"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "The circle has stopped"
 msgstr "원이 멈췄어요"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Tactical map"
 msgstr "전술 지도"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Circle now"
 msgstr "지금 원"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Next circle"
 msgstr "다음 원"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Plaza"
 msgstr "광장"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Beach"
 msgstr "해변"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "Gas"
 msgstr "가스"
 
-#: tacmap.gd
+#: src/ui/tacmap.gd
 msgid "You"
 msgstr "나"
 
-#: town.gd
+#: src/town.gd
 msgid "High"
 msgstr "높음"
 
-#: town.gd
+#: src/town.gd
 msgid "Medium"
 msgstr "중간"
 
-#: town.gd
+#: src/town.gd
 msgid "Low"
 msgstr "낮음"
 
-#: town.gd
+#: src/town.gd
 msgid "%d fps · lowest 1%%: %d fps · %d×%d · quality %s · vertical sync %s\nThe keys are under Controls in the Esc menu  ` hides this\n%s (%d%%)   F5 day  F6 dusk  F7 night  T let the day run  [ ] change the hour\nF1 view angle %d° high, %d° wide  F2 mouse speed  F3 quality  F4 vertical sync  F8 view sway"
 msgstr "%d fps · 하위 1%%: %d fps · %d×%d · 화질 %s · 수직동기 %s\n조작 키는 Esc 메뉴의 조작법에 있어요  ` 이 정보 숨기기\n%s (%d%%)   F5 낮  F6 해 질 녘  F7 밤  T 하루 흐르기  [ ] 시간 조절\nF1 시야각 세로 %d° 가로 %d°  F2 마우스 감도  F3 화질  F4 수직동기  F8 걸음 화면 움직임"
 
-#: town.gd
+#: src/town.gd
 msgid "Stage %d  ·  The next circle is on your map"
 msgstr "%d단계  ·  다음 원이 지도에 표시됐어요"
 
-#: town.gd
+#: src/town.gd
 msgid "%s   Open parachute      %s"
 msgstr "%s   낙하산 펴기      %s"
 
-#: town.gd
+#: src/town.gd
 msgid "%s %s %s %s   Steer"
 msgstr "%s %s %s %s   방향"
 
-#: town.gd
+#: src/town.gd
 msgid "The gas took out a bot"
 msgstr "가스가 봇을 잡았어요"
 
-#: town.gd
+#: src/town.gd
 msgid "%s   Jump out"
 msgstr "%s   뛰어내리기"
 
-#: town.gd
+#: src/town.gd
 msgid "A bot took out another bot"
 msgstr "봇이 봇을 잡았어요"
 
-#: town.gd
+#: src/town.gd
 msgid "Headshot  ·  "
 msgstr "헤드샷  ·  "
 
-#: town.gd
+#: src/town.gd
 msgid "The gas is closing in"
 msgstr "가스가 다가와요"
 
-#: town.gd
+#: src/town.gd
 msgid "Dusk"
 msgstr "해 질 녘"
 
-#: town.gd
+#: src/town.gd
 msgid "Day"
 msgstr "낮"
 
-#: town.gd
+#: src/town.gd
 msgid "Night"
 msgstr "밤"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "SMG"
 msgstr "기관단총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "LMG"
 msgstr "경기관총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Sniper"
 msgstr "저격총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Shotgun"
 msgstr "산탄총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Grip"
 msgstr "손잡이"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Big mag"
 msgstr "대용량"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Rifle"
 msgstr "소총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Pistol"
 msgstr "권총"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Knife"
 msgstr "단검"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Dot"
 msgstr "도트"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "4x"
 msgstr "4배"
 
-#: weapons.gd
+#: src/guns/weapons.gd
 msgid "Custom %s"
 msgstr "개조 %s"
 
-#: zone.gd
+#: src/world/zone.gd
 msgid "Stage %d  ·  Closing  %d:%02d"
 msgstr "%d단계  가스 접근 중  %d:%02d"
 
-#: zone.gd
+#: src/world/zone.gd
 msgid "Stage %d  ·  Gas in  %d:%02d"
 msgstr "%d단계  가스까지  %d:%02d"

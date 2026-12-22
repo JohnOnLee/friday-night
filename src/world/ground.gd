@@ -1,7 +1,7 @@
 extends RefCounted
 ## What is underfoot, and whether there is a roof overhead: footsteps and gunshots sound by it.
 
-const Island := preload("res://island.gd")
+const Island := preload("res://src/world/island.gd")
 const SURFACES := ["sand", "grass", "dirt", "stone", "wood"]
 const WORLD := 1
 

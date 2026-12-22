@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## North is -z, east is +x, as in the town. Heights are metres above the town's ground.
 
-const Kit := preload("res://mesh_kit.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
 
 const CENTRE := Vector2(-360.0, -20.0)
 const HALF := Vector2(470.0, 285.0)  # the island's half-width and half-depth before the coast wobbles

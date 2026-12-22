@@ -4,12 +4,12 @@ extends Node3D
 
 signal took(text: String)
 
-const Kit := preload("res://mesh_kit.gd")
-const GunModel := preload("res://gun_model.gd")
-const Sfx := preload("res://sfx.gd")
-const Weapons := preload("res://weapons.gd")
-const Keys := preload("res://keys.gd")
-const Blasts := preload("res://blasts.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
+const GunModel := preload("res://src/guns/gun_model.gd")
+const Sfx := preload("res://src/sfx.gd")
+const Weapons := preload("res://src/guns/weapons.gd")
+const Keys := preload("res://src/ui/keys.gd")
+const Blasts := preload("res://src/guns/blasts.gd")
 const REACH := 2.8  # metres from which a crate or a gun can be used
 const GRAB := 1.4  # metres from which supplies are taken by walking over them
 const COLORS := {"weapon": Color(1.0, 0.55, 0.15), "ammo": Color(1.0, 0.85, 0.3), "plate": Color(0.3, 0.6, 1.0), "medkit": Color(0.35, 0.9, 0.45), "grenade": Color(1.0, 0.3, 0.2), "modified": Color(0.85, 0.45, 1.0)}

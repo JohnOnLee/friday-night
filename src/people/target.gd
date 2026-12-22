@@ -2,7 +2,7 @@ extends Node3D
 ## Something to shoot at. A dummy flashes, flinches and drops when its health runs out,
 ## then stands back up. A steel plate (health 0) only swings and rings.
 
-const Kit := preload("res://mesh_kit.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
 const RED := Color("e2553f")
 const STEEL := Color("9aa3ad")
 

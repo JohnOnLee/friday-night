@@ -5,9 +5,9 @@ extends RefCounted
 ## `big` is seen from any distance, `near` only from close by. A shape marked solid is part of the bots'
 ## walking mesh; `block` stops bodies and shots without it, for small things.
 
-const Kit := preload("res://mesh_kit.gd")
-const Island := preload("res://island.gd")
-const Rooms := preload("res://rooms.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
+const Island := preload("res://src/world/island.gd")
+const Rooms := preload("res://src/world/rooms.gd")
 const WOOD := Color("9a6b42")
 const PLANK := Color("a8855c")
 const IRON := Color("3d4750")

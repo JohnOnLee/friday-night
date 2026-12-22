@@ -5,8 +5,8 @@ extends RefCounted
 ## The body stays inside the hit zones set in bot.gd: what is seen is what can be hit. A red hat is what
 ## marks an enemy from far off, whatever shape it has.
 
-const Kit := preload("res://mesh_kit.gd")
-const GunModel := preload("res://gun_model.gd")
+const Kit := preload("res://src/world/mesh_kit.gd")
+const GunModel := preload("res://src/guns/gun_model.gd")
 const UNIFORM := Color("3b4a5c")
 const WEB := Color("2a3441")
 const STRAP := Color("56606c")
