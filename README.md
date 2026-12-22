@@ -62,6 +62,7 @@ Contributions are welcome: code, sounds, places on the island, translations, bug
 
 The code is under the [MIT licence](LICENSE). Most of it was written with Claude Code.
 
+- The game is made with [Godot Engine](https://godotengine.org/license/), MIT. Its licences come with each download in `THIRD_PARTY.txt`.
 - The cars are from [KayKit City Builder Bits](https://kaylousberg.itch.io/city-builder-bits) by Kay Lousberg, CC0.
 - The gunshots start from recordings in [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), CC0. [sounds/README.md](sounds/README.md) says which gun is which.
 - Everything else, models, buildings and the other sounds, is made in code in this repository.

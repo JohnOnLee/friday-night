@@ -23,9 +23,12 @@ export_one() {  # preset, file
 export_one macOS "$name-mac.zip"
 export_one Windows "$name-windows/FridayNight.exe"
 export_one Linux "$name-linux/FridayNight.x86_64"
+"$godot" --headless --path . --script tools/notices.gd -- "$PWD/build/THIRD_PARTY.txt" | grep NOTICES
 cd build
-cp ../LICENSE "$name-windows/LICENSE.txt"
-cp ../LICENSE "$name-linux/LICENSE.txt"
+cp ../LICENSE LICENSE.txt
+cp LICENSE.txt THIRD_PARTY.txt "$name-windows"
+cp LICENSE.txt THIRD_PARTY.txt "$name-linux"
+zip -q "$name-mac.zip" LICENSE.txt THIRD_PARTY.txt
 rm -f "$name-windows.zip" "$name-linux.tar.gz"
 zip -qr "$name-windows.zip" "$name-windows"
 tar -czf "$name-linux.tar.gz" "$name-linux"
