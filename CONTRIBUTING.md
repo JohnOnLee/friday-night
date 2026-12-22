@@ -1,0 +1,51 @@
+# Contributing
+
+Small fixes can go straight to a pull request. For something bigger, such as a new weapon, a new area or a change to how a match plays, open an issue first so we can agree on it before you put the hours in.
+
+## Good places to start
+
+- **English text.** Every string the player sees is Korean and written where it is used, mostly in `menu.gd`, `crosshair.gd`, `keys.gd`, `loot.gd` and `weapons.gd`. There is no translation set-up yet.
+- **Windows and Linux.** The game has only been played on a Mac. Reports of what works and what does not are useful on their own.
+- **Bots.** Tell us when one gets stuck, walks into something or does something no player would, with the place on the map.
+- **Places.** `places.gd` dresses the areas of the island and `rooms.gd` furnishes the houses. Both are lists of small shapes, so a new prop is a few lines.
+
+## Where things are
+
+Almost everything is built in code when the game starts; there is one scene, `main.tscn`, and hardly any asset files.
+
+| File | Holds |
+|---|---|
+| `town.gd` | The start of everything: the town, the match, the scripted checks |
+| `island.gd`, `ground.gd` | The land, and the mesh bots find their way on |
+| `places.gd`, `rooms.gd` | What stands in each area and in each house |
+| `player.gd`, `keys.gd` | Moving, health and armour; the keys |
+| `gun.gd`, `weapons.gd`, `gun_model.gd` | The gun in hand, every gun's numbers, every gun's shape |
+| `rounds.gd`, `blasts.gd` | Bullets in the air, grenades |
+| `bot.gd`, `bot_model.gd` | How bots think, how they look |
+| `loot.gd`, `zone.gd` | Crates and pick-ups, the closing circle |
+| `menu.gd`, `crosshair.gd`, `minimap.gd`, `tacmap.gd` | Menus, the display in play, the maps |
+| `sfx.gd`, `tools/bake_sounds.py` | Playing sounds, making them |
+
+`sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files.
+
+## Checking a change
+
+```bash
+tools/check.sh
+```
+
+This runs without a window in a few minutes: the land, the drop from the plane, and one whole match between bots, and it fails on any script error. Set `GODOT` if your Godot is not called `godot`. The same checks run on every pull request.
+
+If you changed how shooting, moving or the menus work, also run the self-test. It opens a window, plays the game by itself for about three minutes and ends with `SELFTEST PASSED`:
+
+```bash
+godot --path . -- --selftest
+```
+
+If you changed how something looks, put a picture in the pull request. `godot --path . -- --shots` saves views of the whole game to `shots/`, and `--only=area_` after it takes only those whose names start that way.
+
+## Assets
+
+Only add sounds, models or pictures you made yourself or that are CC0, and say in the pull request where they came from.
+
+By contributing you agree that your work is released under the [MIT licence](LICENSE).
