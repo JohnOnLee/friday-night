@@ -15,11 +15,12 @@ Almost everything is built in code when the game starts; there is one scene, `ma
 
 | Where | Holds |
 |---|---|
-| `src/town.gd` | The start of everything: the town, the match, the scripted checks |
+| `src/town.gd` | The start of everything: the town and the match |
 | `src/world/` | The land (`island.gd`, `ground.gd`), what stands in each area and house (`places.gd`, `rooms.gd`), crates and pick-ups (`loot.gd`), the closing circle (`zone.gd`), the shapes all of it is built from (`mesh_kit.gd`) |
 | `src/people/` | You (`player.gd`), the bots: how they think and how they look (`bot.gd`, `bot_model.gd`), the practice dummies (`target.gd`) |
 | `src/guns/` | The gun in hand (`gun.gd`), every gun's numbers and shape (`weapons.gd`, `gun_model.gd`), bullets in the air (`rounds.gd`), grenades (`blasts.gd`) |
 | `src/ui/` | Menus, the display in play, both maps, which key does what (`menu.gd`, `crosshair.gd`, `minimap.gd`, `tacmap.gd`, `keys.gd`) |
+| `src/checks/` | The self-test and every other run started with something after `--` |
 | `src/sfx.gd`, `sounds/` | Playing sounds, and the sounds |
 | `locale/` | What the game says, in every language but English |
 | `tools/` | Making the sounds, checking the game, building it |
