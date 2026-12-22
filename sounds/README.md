@@ -27,4 +27,5 @@ Each file is one shot, mono, 48 kHz, 16-bit, with the recording's own outdoor ta
 | lmg_*.wav | AK-47 | LMG |
 | bot_1..3.wav | SKS | a bot's rifle |
 
-The empty `.gdignore` keeps Godot from importing this folder; the game reads the files itself.
+The empty `.gdignore` in `raw/` keeps the recordings out of the game. The rest is imported by Godot, uncompressed;
+after building sounds again, run `godot --headless --path . --import`.

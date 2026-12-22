@@ -1,0 +1,93 @@
+# A tag such as v0.2.0 becomes a release with the game for Mac, Windows and Linux.
+# Started by hand it does everything but publish.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GODOT_BASE: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+  GODOT_FILE: Godot_v4.7.2-stable_linux.x86_64
+  GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag and the game's version are the same
+        if: github.ref_type == 'tag'
+        run: grep -qx "config/version=\"${GITHUB_REF_NAME#v}\"" project.godot || { echo "project.godot does not say $GITHUB_REF_NAME"; exit 1; }
+      - name: Get Godot and its export templates
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o godot.zip "$GODOT_BASE/$GODOT_FILE.zip"
+          curl -sSfL -o templates.tpz "$GODOT_BASE/Godot_v4.7.2-stable_export_templates.tpz"
+          echo "$GODOT_SHA512  godot.zip" | sha512sum -c
+          echo "$TEMPLATES_SHA512  templates.tpz" | sha512sum -c
+          unzip -q godot.zip
+          to="$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          mkdir -p "$to"
+          unzip -qj templates.tpz templates/version.txt templates/macos.zip templates/windows_release_x86_64.exe templates/linux_release.x86_64 -d "$to"
+          rm templates.tpz
+      - name: Build
+        run: GODOT="$RUNNER_TEMP/$GODOT_FILE" tools/build.sh
+      - name: Try the Linux build
+        run: |
+          game="$(ls build/FridayNight-*-linux/FridayNight.x86_64)"
+          for c in packcheck dropsim; do
+            "$game" --headless -- --$c > "$c.log" 2>&1
+            grep -E "PACK|DROP|ERROR" "$c.log"
+            grep -q -- "-> ok" "$c.log" && ! grep -qE "SCRIPT ERROR|-> FAIL" "$c.log"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: builds
+          path: |
+            build/*-mac.zip
+            build/*-windows.zip
+            build/*-linux.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+
+  try-windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: builds
+      - name: Try the Windows build
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-Item *-windows.zip) .
+          $exe = (Get-Item FridayNight-*-windows/FridayNight.exe).FullName
+          foreach ($c in "packcheck", "dropsim") {
+            $p = Start-Process $exe -ArgumentList "--headless", "--log-file", "$PWD/$c.log", "--", "--$c" -PassThru
+            if (-not $p.WaitForExit(300000)) { $p.Kill(); throw "$c did not finish" }
+            Select-String "PACK|DROP|ERROR" "$c.log" | ForEach-Object Line
+            if (-not (Select-String -SimpleMatch -Quiet -- "-> ok" "$c.log") -or (Select-String -Quiet "SCRIPT ERROR|-> FAIL" "$c.log")) { throw "$c failed" }
+          }
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [check, build, try-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: builds
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" FridayNight-* --verify-tag --title "Friday Night ${GITHUB_REF_NAME#v}" --notes-file docs/opening.md --generate-notes

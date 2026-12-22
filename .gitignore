@@ -1,5 +1,6 @@
 .godot/
 shots/
+build/
 # local only
 concept/
 drafts/

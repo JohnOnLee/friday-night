@@ -18,7 +18,11 @@ The game is in English and Korean. It starts in your computer's language, and Se
 
 ## Play
 
-There is no download to install yet; the game runs from its source.
+Download it for Mac, Windows or Linux from [Releases](https://github.com/JohnOnLee/friday-night/releases/latest). The page says how to open it the first time.
+
+It has been played on a Mac with Apple silicon. The Windows and Linux versions are only started and checked by script, without a screen, so reports from either are welcome.
+
+### From the source
 
 1. Install [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/), the standard version.
 2. Get the code and prepare it once:
@@ -35,7 +39,9 @@ There is no download to install yet; the game runs from its source.
    godot --path .
    ```
 
-`godot` is the Godot program; on a Mac that is `/Applications/Godot.app/Contents/MacOS/Godot`. It has only been played on a Mac with Apple silicon so far.
+`godot` is the Godot program; on a Mac that is `/Applications/Godot.app/Contents/MacOS/Godot`.
+
+### Keys
 
 | Key | Does | Key | Does |
 |---|---|---|---|

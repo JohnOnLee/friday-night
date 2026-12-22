@@ -172,10 +172,11 @@ static func recorded(name: String) -> AudioStream:
 	var pick := AudioStreamRandomizer.new()
 	pick.random_pitch = 1.03
 	var n := 1
-	while FileAccess.file_exists("res://sounds/%s_%d.wav" % [name, n]):
-		var take := AudioStreamWAV.load_from_file(ProjectSettings.globalize_path("res://sounds/%s_%d.wav" % [name, n]))
-		if take != null:
-			pick.add_stream(-1, take)
+	while true:
+		var take := single("%s_%d" % [name, n])
+		if take == null:
+			break
+		pick.add_stream(-1, take)
 		n += 1
 	return pick if pick.streams_count > 0 else null
 
@@ -183,7 +184,7 @@ static func recorded(name: String) -> AudioStream:
 ## One file from `sounds/`, or null when it is not there.
 static func single(name: String) -> AudioStream:
 	var path := "res://sounds/%s.wav" % name
-	return AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(path)) if FileAccess.file_exists(path) else null
+	return load(path) if ResourceLoader.exists(path) else null  # as imported, so it is there in a built game too
 
 
 static var _steps := {}

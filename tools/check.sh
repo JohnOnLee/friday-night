@@ -13,7 +13,7 @@ grep -E "^WORDS|^  " "$out/words.log" | grep -v " at: "
 grep -q "^WORDS.*-> ok" "$out/words.log" || { grep -E "ERROR" "$out/words.log"; echo "FAIL  words"; exit 1; }
 
 # name, and the words its output must hold when it has run to the end
-checks=("groundcheck|GROUND" "dropsim|DROP" "matchsim|MATCH end at")
+checks=("packcheck|PACK" "groundcheck|GROUND" "dropsim|DROP" "matchsim|MATCH end at")
 pids=()
 for c in "${checks[@]}"; do
 	"$godot" --headless --path . -- "--${c%%|*}" > "$out/${c%%|*}.log" 2>&1 &

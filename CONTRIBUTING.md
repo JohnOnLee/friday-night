@@ -5,7 +5,7 @@ Small fixes can go straight to a pull request. For something bigger, such as a n
 ## Good places to start
 
 - **Your language.** See [Translating](#translating); it takes one text file.
-- **Windows and Linux.** The game has only been played on a Mac. Reports of what works and what does not are useful on their own.
+- **Windows and Linux.** The game has only been played by hand on a Mac. Reports of what works and what does not are useful on their own.
 - **Bots.** Tell us when one gets stuck, walks into something or does something no player would, with the place on the map.
 - **Places.** `places.gd` dresses the areas of the island and `rooms.gd` furnishes the houses. Both are lists of small shapes, so a new prop is a few lines.
 
@@ -27,7 +27,7 @@ Almost everything is built in code when the game starts; there is one scene, `ma
 | `locale/` | What the game says, in every language but English |
 | `sfx.gd`, `tools/bake_sounds.py` | Playing sounds, making them |
 
-`sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files.
+`sounds/*.wav` are built by `uv run tools/bake_sounds.py`; change the script, not the files, then run `godot --headless --path . --import`.
 
 ## Translating
 
@@ -46,7 +46,7 @@ If you add or change words in the code, change them in every file in `locale/` t
 tools/check.sh
 ```
 
-This runs without a window in a few minutes: the words in every language, the land, the drop from the plane, and one whole match between bots, and it fails on any script error. Set `GODOT` if your Godot is not called `godot`. The same checks run on every pull request.
+This runs without a window in a few minutes: the words in every language, that every sound is there, the land, the drop from the plane, and one whole match between bots, and it fails on any script error. Set `GODOT` if your Godot is not called `godot`. The same checks run on every pull request.
 
 If you changed how shooting, moving or the menus work, also run the self-test. It opens a window, plays the game by itself for about three minutes and ends with `SELFTEST PASSED`:
 
@@ -55,6 +55,17 @@ godot --path . -- --selftest
 ```
 
 If you changed how something looks, put a picture in the pull request. `godot --path . -- --shots` saves views of the whole game to `shots/`, and `--only=area_` after it takes only those whose names start that way.
+
+## Making a release
+
+For the maintainer. Set `config/version` in `project.godot`, commit, then tag that commit with the same number and push the tag:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+GitHub then checks the game, builds it for Mac, Windows and Linux, starts the Linux and Windows builds without a screen, and publishes a release if all of that passes. `tools/build.sh` makes the same files on your own computer in `build/`. The same work without publishing can be started by hand from the Actions tab.
 
 ## Assets
 

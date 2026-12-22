@@ -280,6 +280,9 @@ func _ready() -> void:
 	elif "--audit" in args:
 		_audit()
 		get_tree().quit()
+	elif "--packcheck" in args:
+		_pack_check()
+		get_tree().quit()
 	elif "--groundcheck" in args:  # does the land that is drawn lie where the land that is walked on does?
 		var space := get_world_3d().direct_space_state
 		var worst := 0.0
@@ -2737,6 +2740,34 @@ func _shot_lands() -> String:
 	while rounds.flying(gun) > 0:
 		await get_tree().physics_frame
 	return gun.last_hit
+
+
+## Whether a built game carries what it plays and says: every sound by name, every language. What is missing would
+## be silent, not an error, so nobody would notice.
+func _pack_check() -> void:
+	var missing: Array[String] = []
+	var asked := 0
+	var takes := ["bot", "bounce", "click", "mag_in", "mag_out", "rack", "shell", "whiz"]
+	var one := ["blast", "blast_far", "bot_far", "heal", "pin", "plate_break", "plate_on"]
+	for w: Dictionary in gun.Weapons.LIST:
+		if not w.has("melee"):
+			takes.append(w["shape"])
+			one.append_array([w["shape"] + "_tail", w["shape"] + "_room"])
+	for s: String in Ground.SURFACES:
+		takes.append_array(["step_%s_walk" % s, "step_%s_run" % s])
+	for name: String in takes:
+		asked += 1
+		if Sfx.recorded(name) == null:
+			missing.append(name)
+	for name: String in one:
+		asked += 1
+		if Sfx.single(name) == null:
+			missing.append(name)
+	for l: Array in menu.LANGUAGES:
+		asked += 1
+		if not l[0] in ["", "en"] and not l[0] in TranslationServer.get_loaded_locales():
+			missing.append("the language " + l[0])
+	print("PACK %d sounds and languages asked for, missing %s -> %s" % [asked, missing, "ok" if missing.is_empty() else "FAIL"])
 
 
 ## Fires each gun at a dummy until it drops, then a plate, then reloads, and prints the outcome.
